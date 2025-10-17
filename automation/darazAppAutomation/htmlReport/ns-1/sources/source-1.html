@@ -1,0 +1,251 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > ApplicationConfigReader</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Config</a>
+</div>
+
+<h1>Coverage Summary for Class: ApplicationConfigReader (Config)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ApplicationConfigReader</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95.5%
+  </span>
+  <span class="absValue">
+    (21/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95.7%
+  </span>
+  <span class="absValue">
+    (22/23)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Config;
+&nbsp;
+&nbsp;import ru.qatools.properties.Property;
+&nbsp;import ru.qatools.properties.PropertyLoader;
+&nbsp;import ru.qatools.properties.Resource;
+&nbsp;
+&nbsp;@Resource.Classpath(&quot;ApplicationConfig.properties&quot;)
+&nbsp;
+&nbsp;public class ApplicationConfigReader {
+&nbsp;
+<b class="fc">&nbsp;    public ApplicationConfigReader() {</b>
+<b class="fc">&nbsp;        PropertyLoader.newInstance().populate(this);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Property(value = &quot;platformName&quot;)
+&nbsp;    private String platformName;
+&nbsp;
+&nbsp;    @Property(value = &quot;platformVersion&quot;)
+&nbsp;    private String platformVersion;
+&nbsp;
+&nbsp;    @Property(value = &quot;deviceName&quot;)
+&nbsp;    private String deviceName;
+&nbsp;
+&nbsp;    @Property(value = &quot;automationName&quot;)
+&nbsp;    private String automationName;
+&nbsp;
+&nbsp;    @Property(value = &quot;Environment&quot;)
+&nbsp;    private String Environment;
+&nbsp;
+&nbsp;    @Property(value = &quot;dbUrl&quot;)
+&nbsp;    private String dbUrl;
+&nbsp;
+&nbsp;    @Property(value = &quot;dbUserName&quot;)
+&nbsp;    private String dbUserName;
+&nbsp;
+&nbsp;    @Property(value = &quot;dbPassword&quot;)
+&nbsp;    private String dbPassword;
+&nbsp;
+&nbsp;    @Property(value = &quot;driverAppPath&quot;)
+&nbsp;    private String driverAppPath;
+&nbsp;    @Property(value = &quot;passengerAppPath&quot;)
+&nbsp;    private String passengerAppPath;
+&nbsp;
+&nbsp;    @Property(value = &quot;packageName&quot;)
+&nbsp;    private String packageName;
+&nbsp;
+&nbsp;    @Property(value = &quot;userName&quot;)
+&nbsp;    private String userName;
+&nbsp;
+&nbsp;    @Property(value = &quot;userPassword&quot;)
+&nbsp;    private String password;
+&nbsp;
+&nbsp;    @Property(value = &quot;appActivity&quot;)
+&nbsp;    private String appActivity;
+&nbsp;
+&nbsp;    @Property(value = &quot;appPackage&quot;)
+&nbsp;    private String appPackage;
+&nbsp;
+&nbsp;    @Property(value = &quot;appPackageValue&quot;)
+&nbsp;    private String appPackageValue;
+&nbsp;
+&nbsp;    @Property(value = &quot;passengerAppBundleID&quot;)
+&nbsp;    private String passengerAppBundleID;
+&nbsp;    @Property(value = &quot;driverAppBundleID&quot;)
+&nbsp;    private String driverAppBundleID;
+&nbsp;
+&nbsp;    @Property(value = &quot;appVersion&quot;)
+&nbsp;    private String appVersion;
+&nbsp;    @Property(value = &quot;app&quot;)
+&nbsp;    private String app;
+&nbsp;
+&nbsp;    @Property(value = &quot;npmPath&quot;)
+&nbsp;    private String npmPath;
+&nbsp;
+&nbsp;    public String getappActivity() {
+<b class="fc">&nbsp;        return appActivity;</b>
+&nbsp;    }
+&nbsp;    public String getappPackage() {
+<b class="fc">&nbsp;        return appPackage;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAppVersion() {
+<b class="nc">&nbsp;        return appVersion;</b>
+&nbsp;    }
+&nbsp;    public String getUserName() {
+<b class="fc">&nbsp;        return userName;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPassword() {
+<b class="fc">&nbsp;        return password;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPlatformName() {
+<b class="fc">&nbsp;        return platformName;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPlatformVersion() {
+<b class="fc">&nbsp;        return platformVersion;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getDeviceName() {
+<b class="fc">&nbsp;        return deviceName;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAutomationName() {
+<b class="fc">&nbsp;        return automationName;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getDriverAppPath() {
+<b class="fc">&nbsp;        return driverAppPath;</b>
+&nbsp;    }
+&nbsp;    public String getPassengerAppPath() {
+<b class="fc">&nbsp;        return passengerAppPath;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getEnvironment() {
+<b class="fc">&nbsp;        return Environment;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getDbUrl() {
+<b class="fc">&nbsp;        return dbUrl;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getDbUserName() {
+<b class="fc">&nbsp;        return dbUserName;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getDbPassword() {
+<b class="fc">&nbsp;        return dbPassword;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPackageName() {
+<b class="fc">&nbsp;        return packageName;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String appPackageValue() {
+<b class="fc">&nbsp;        return appPackageValue;</b>
+&nbsp;    }
+&nbsp;    public String getPassengerAppBundleID() {
+<b class="fc">&nbsp;        return passengerAppBundleID;</b>
+&nbsp;    }
+&nbsp;    public String getDriverAppBundleID() {
+<b class="fc">&nbsp;        return driverAppBundleID;</b>
+&nbsp;    }
+<b class="fc">&nbsp;    public String getApp() {return app;}</b>
+<b class="fc">&nbsp;    public String getNpmPath() {return npmPath;}</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

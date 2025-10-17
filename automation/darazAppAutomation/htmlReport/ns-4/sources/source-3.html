@@ -1,0 +1,272 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > HomePage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: HomePage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">HomePage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    10%
+  </span>
+  <span class="absValue">
+    (2/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (21/63)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.openqa.selenium.NoSuchElementException;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;
+<b class="fc">&nbsp;public class HomePage {</b>
+<b class="fc">&nbsp;    public static By firstFavLocation = By.xpath(&quot;//androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By confirmPickupBtn = By.id(appPackageValue + &quot;btnDone&quot;);</b>
+<b class="fc">&nbsp;    public static By modalYesButton = By.id(appPackageValue + &quot;btnActionOne&quot;);</b>
+<b class="fc">&nbsp;    public static By profileIcon = By.id(appPackageValue + &quot;ivSideMenu&quot;);</b>
+<b class="fc">&nbsp;    public static By logoutOption = By.xpath(&quot;//*[@text=&#39;Logout&#39;]&quot;);</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    public static By hearticon = By.id(appPackageValue + &quot;iv_addfav&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By imgsideMenu = By.id(appPackageValue + &quot;ivSideMenu&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By HomepageContainer = By.id(appPackageValue + &quot;cv_container&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By HomebtnMylocation = By.id(appPackageValue + &quot;btnMyLocation&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Serviceicon=By.xpath(&quot;//android.view.View/android.view.View[1]/android.view.View&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Dashboarddestination=By.id(appPackageValue+&quot;txtDestination&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public  static By DashboardSkip = By.id(appPackageValue + &quot;txtSkip&quot;);</b>
+&nbsp;
+&nbsp;    // public static  By Saveplacetext=By.id(appPackageValue+&quot;textAddressTitle&quot;);
+<b class="fc">&nbsp;    String Saveplacetext=&quot;Choose a saved place&quot;;</b>
+<b class="fc">&nbsp;    public static By savePlaceText = By.xpath(&quot;//*[@text=&#39;Choose a saved place&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By Banner1=By.xpath(&quot;//android.view.View/android.widget.ImageView&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Banner2=By.xpath(&quot;//android.view.View/android.widget.ImageView&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Banner3=By.xpath(&quot;//android.view.View/android.widget.ImageView&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By favourloation=By.id(appPackageValue+&quot;textAddressTitle&quot;);</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    public static By whereToInputField = By.id(appPackageValue+&quot;txtDestination&quot;);</b>
+<b class="fc">&nbsp;    public static By activeRideBanner = By.id(appPackageValue+&quot;activeRideBannerView&quot;);</b>
+&nbsp;//    public static By destinationInputField = By.id(appPackageValue+&quot;txtDestination&quot;);
+&nbsp;
+&nbsp;    public void tapFirstFavLocation() {
+<b class="nc">&nbsp;        GenericFunctions.tap(firstFavLocation);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void tapConfirmPickupButton() {
+<b class="nc">&nbsp;        GenericFunctions.tap(confirmPickupBtn);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void tapModalYesButton() {
+<b class="nc">&nbsp;        GenericFunctions.tap(modalYesButton);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void tapProfileIcon() {
+<b class="nc">&nbsp;        GenericFunctions.tap(profileIcon);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void tapLogout() {
+<b class="nc">&nbsp;        GenericFunctions.tap(logoutOption);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void verificonheart() {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(hearticon));</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyimagesideicon(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(imgsideMenu));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifymainPageContainer(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(HomepageContainer));</b>
+&nbsp;        }
+<b class="nc">&nbsp;        catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifycurrentpostionbtn(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(HomebtnMylocation));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyhomeServiceicon(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Serviceicon));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verifyhomedestination(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Dashboarddestination));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyhomeDashboardSkip(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(DashboardSkip));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyhomeBanners(){
+&nbsp;        try {
+<b class="nc">&nbsp;            webDriverWaits.visibilityOfElementLocated(Banner1);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Banner1));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Banner2));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Banner3));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifychooselocation(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(favourloation));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifysavedPlacetext(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(savePlaceText));</b>
+&nbsp;            //Assert.assertEquals(Saveplacetext,&quot;Choose a saved place&quot;);
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;//    public void tapModalYesButton(){GenericFunctions.tap(modalYesButton);}
+&nbsp;//    public void tapProfileIcon(){GenericFunctions.tap(profileIcon);}
+&nbsp;//    public void tapLogout(){GenericFunctions.tap(logoutOption);}
+<b class="nc">&nbsp;    public void tapWhereTo(){GenericFunctions.tap(whereToInputField);}</b>
+&nbsp;    public void verifyActiveRideBannerDisplay()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(activeRideBanner);</b>
+&nbsp;    }
+&nbsp;    public void tapActiveRideBanner()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(activeRideBanner);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,237 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > envGlobals</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">General</a>
+</div>
+
+<h1>Coverage Summary for Class: envGlobals (General)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">envGlobals</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (1/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (60/70)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package General;
+&nbsp;
+&nbsp;
+&nbsp;import java.util.Random;
+&nbsp;import java.util.List;
+&nbsp;
+<b class="nc">&nbsp;    public class envGlobals {</b>
+<b class="fc">&nbsp;        public static String passengerLoginValidEmail = &quot;nabeel.mahtab@jeeny.me&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerLoginValidPhoneNumber = &quot;3347939234&quot;;</b>
+&nbsp;      //  public static String userLoginPassword = &quot;Pass1234&quot;;
+<b class="fc">&nbsp;        public static String userLoginEmail = &quot;shaheer.rehman@jeeny.me&quot;;</b>
+<b class="fc">&nbsp;          public static String userLoginPhoneNumber = &quot;+923334377938&quot;;</b>
+<b class="fc">&nbsp;        public static String userLoginPassword = &quot;Shaheer456&quot;;</b>
+<b class="fc">&nbsp;        public static String userWrongLoginPhoneNumber = &quot;+923347930000&quot;;</b>
+<b class="fc">&nbsp;        public static String userWrongLoginPassword = &quot;Password123&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerInvalidLoginPhoneNumber = &quot;000000000&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerInvalidLoginEmail = &quot;abcdefg&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerValidOTP = &quot;9234&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerInValidOtp = &quot;0000&quot;;</b>
+<b class="fc">&nbsp;        public static String dateToSet = &quot;02 May 1995&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String tutorialScreen1DescText = &quot;Jeeny is here to assist you in daily commutes, whether it’s you or your goods that are on the go!&quot;;</b>
+<b class="fc">&nbsp;        public static String tutorialScreen2DescText = &quot;Book a ride using our different car services: Economy, Go and more!&quot;;</b>
+<b class="fc">&nbsp;        public static String tutorialScreen3DescText = &quot;Get anything delivered anywhere Order goods, food and more to be delivered to any location you pin!&quot;;</b>
+<b class="fc">&nbsp;        public static String invalidEmailPassPopupTitle = &quot;Invalid Mobile Number/Password&quot;;</b>
+<b class="fc">&nbsp;        public static String invalidEmailPassPopupDescriptionText = &quot;Please make sure your mobile number/ password is correct and in the right format. If you are not registered, please use the button below to Sign Up. or click X to go back.&quot;;</b>
+<b class="fc">&nbsp;        public static String invalidEmailPassPoPupButtonText = &quot;Register now&quot;;</b>
+&nbsp;
+&nbsp;        //SignupPage
+<b class="fc">&nbsp;        public static String signupPageTitle = &quot;Enter your number&quot;;</b>
+<b class="fc">&nbsp;        public static String invalidPhoneNumberValidatationText = &quot;Invalid phone number&quot;;</b>
+<b class="fc">&nbsp;        public static String invalidNameValidatationText = &quot;Please enter a valid name&quot;;</b>
+<b class="fc">&nbsp;        public static String invalidPasswordValidatationText = &quot;Password should be at least 6 characters long and not all spaces&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerSignupValidPhoneNumber = &quot;3333333333&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerSignupValidName = &quot;validemail@jeeny.me&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerSignupValidPassword = &quot;iAmValidPassword&quot;;</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;        public static String passengernameerror = &quot;Name should be with out numbers&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String wrongName = &quot;shaheere89765&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String editProfiletxt = &quot;Edit Profile&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String nameText = &quot;Name&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String passengerName = &quot;Shaheer passenger Test&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String emailtxt = &quot;Email&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String emailplaceholdertext = &quot;Enter your email&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String wrongEmail = &quot;shaheer23.rehmans@jeeny.me8745&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String invaidEmailtext = &quot;Invalid email entered&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String correctEmail = &quot;shaheer23.rehmans@jeeny.me&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String gendertext = &quot;Gender&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String genderTitletext = &quot;What is your gender&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String educationtext = &quot;Education&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String educationtitletext = &quot;Select your education level&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String employmenttitle = &quot;Employment type&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String employmentPopupTitle = &quot;Select your employment type&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String martialPopuptitletext = &quot;Select your marital status&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String nameplaceholdertext = &quot;Enter your full name&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String invalidcardnumber = &quot;4444 4444 4444 4444333&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String indate = &quot;00 12&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String expiredate = &quot;01 12&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String invaidCVv = &quot;888&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String cardholdername = &quot;Test Passenger&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String vaildcardnumber=&quot;5105 1051 0510 5100&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;        public static String validdate= &quot;12 28&quot;;</b>
+&nbsp;
+&nbsp;
+&nbsp;      
+<b class="nc">&nbsp;        String randomName = generateRandomName();</b>
+&nbsp;
+&nbsp;
+&nbsp;        // Method to generate a random name
+&nbsp;        public static String generateRandomName() {
+&nbsp;            // Define characters that can be used in the random name
+<b class="nc">&nbsp;            String characters = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz&quot;;</b>
+&nbsp;
+&nbsp;            // Set the length of the random name
+<b class="nc">&nbsp;            int length = 8;</b>
+&nbsp;
+&nbsp;            // Create a StringBuilder to store the random name
+<b class="nc">&nbsp;            StringBuilder randomName = new StringBuilder();</b>
+&nbsp;
+&nbsp;            // Generate random name by appending random characters
+<b class="nc">&nbsp;            Random random = new Random();</b>
+<b class="nc">&nbsp;            for (int i = 0; i &lt; length; i++) {</b>
+<b class="nc">&nbsp;                char randomChar = characters.charAt(random.nextInt(characters.length()));</b>
+<b class="nc">&nbsp;                randomName.append(randomChar);</b>
+&nbsp;            }
+&nbsp;            // Return the generated random name
+<b class="nc">&nbsp;            return randomName.toString();</b>
+&nbsp;        }
+&nbsp;        // Skip location confirmation popup
+<b class="fc">&nbsp;        public static String passengerSkipLocationConfirmationPopupDescription = &quot;If you don&#39;t confirm a drop-off point, we will not be able to give estimated fare&quot;;</b>
+<b class="fc">&nbsp;        public static String passengerSkipLocationConfrimPopupTitle = &quot;Are you sure you want to skip this step?&quot;;</b>
+&nbsp;        // Cancel Ride Popup
+<b class="fc">&nbsp;        public static String passengerCancelRidePopupMessage = &quot;Are you sure you want to cancel this ride?&quot;;</b>
+&nbsp;        // Cancel Ride Popup Reasons
+<b class="fc">&nbsp;        public static String cancelRideReasons = &quot;Can we know why you want to cancel?&quot;;</b>
+<b class="fc">&nbsp;        public static List&lt;String&gt; cancelRideReasonsExpectedTexts = List.of(&quot;I don&#39;t need a ride anymore.&quot;, &quot;I was just trying the application.&quot;, &quot;No driver accepted my request.&quot;, &quot;I added the wrong pick-up/drop-off location&quot;, &quot;I don&#39;t have a reason&quot;, &quot;Others&quot;);</b>
+&nbsp;
+&nbsp;        // Verify OTP Screen Text
+<b class="fc">&nbsp;        public static String verifyOTPScreenTitle = &quot;Verify your mobile number&quot;;</b>
+<b class="fc">&nbsp;        public static String verifyOTPScreenDescription = &quot;Please enter the numeric part of the OTP that matches prefix shown below&quot;;</b>
+<b class="fc">&nbsp;        public static String resendCodeTimerText = &quot;Resend code in&quot;;</b>
+<b class="fc">&nbsp;        public static String verufyButtonText = &quot;Verify&quot;;</b>
+&nbsp;
+&nbsp;        //Passenger Alert Title Text
+<b class="fc">&nbsp;      public static String connectionProblemAlertTitleText = &quot;Connection problem&quot;;</b>
+&nbsp;
+&nbsp;
+&nbsp;    }
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

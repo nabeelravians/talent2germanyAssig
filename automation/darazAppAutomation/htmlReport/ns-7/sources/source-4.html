@@ -1,0 +1,165 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > NoInternetConnectionTest</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Testcases.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: NoInternetConnectionTest (Testcases.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">NoInternetConnectionTest</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (2/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    23.3%
+  </span>
+  <span class="absValue">
+    (7/30)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Testcases.Android.Passenger;
+&nbsp;
+&nbsp;import Config.configProperties;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.MainCall;
+&nbsp;import General.baseTest;
+&nbsp;import org.testng.annotations.Test;
+&nbsp;import java.util.NoSuchElementException;
+<b class="fc">&nbsp;public class NoInternetConnectionTest extends baseTest {</b>
+&nbsp;
+&nbsp;    {
+<b class="fc">&nbsp;        skipLogin = true;</b>
+<b class="fc">&nbsp;        skipLogout = true;</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 0)
+&nbsp;    public static void verifyNoInternetConnectionAlertAppear() {
+&nbsp;        try {
+&nbsp;
+<b class="fc">&nbsp;            GenericFunctions.turnOffWifi();</b>
+<b class="fc">&nbsp;            GenericFunctions.killApp(configProperties.passengerAppBundleId);</b>
+<b class="fc">&nbsp;            GenericFunctions.activateAppAndroid(configProperties.passengerAppBundleId);</b>
+<b class="fc">&nbsp;            MainCall.noInternetAlert.verifyConnectionProblemAlertTitleText();</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        finally {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 1,dependsOnMethods = &quot;verifyNoInternetConnectionAlertAppear&quot;)
+&nbsp;    public static void verifyNoInternetConnectionAlertAppearAfterTapOnCloseBtn() {
+&nbsp;        try {
+&nbsp;
+<b class="nc">&nbsp;            Thread.sleep(3000);</b>
+<b class="nc">&nbsp;            GenericFunctions.tapOnCloseBtnAlertPopup();</b>
+<b class="nc">&nbsp;            MainCall.noInternetAlert.verifyConnectionProblemAlertTitleText();</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        } catch (InterruptedException e) {</b>
+<b class="nc">&nbsp;            throw new RuntimeException(e);</b>
+<b class="nc">&nbsp;        } finally {</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 2)
+&nbsp;    public static void verifyNoInternetConnectionAlertDisappearAfterInternetOn() {
+&nbsp;        try {
+<b class="nc">&nbsp;            GenericFunctions.turnOnWifi();</b>
+<b class="nc">&nbsp;            Thread.sleep(3000);</b>
+<b class="nc">&nbsp;            GenericFunctions.tapOnCloseBtnAlertPopup();</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.verifyLoginPageTitle();</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        } catch (InterruptedException e) {</b>
+<b class="nc">&nbsp;            throw new RuntimeException(e);</b>
+<b class="nc">&nbsp;        } finally {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

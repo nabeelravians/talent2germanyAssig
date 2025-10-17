@@ -1,0 +1,184 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > MyCardTest</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Testcases.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: MyCardTest (Testcases.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MyCardTest</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    14.3%
+  </span>
+  <span class="absValue">
+    (1/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    2.9%
+  </span>
+  <span class="absValue">
+    (1/35)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Testcases.Android.Passenger;
+&nbsp;
+&nbsp;import General.MainCall;
+&nbsp;import General.baseTest;
+&nbsp;import General.envGlobals;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.openqa.selenium.NoSuchElementException;
+&nbsp;import org.testng.annotations.Test;
+&nbsp;
+<b class="fc">&nbsp;public class MyCardTest extends baseTest {</b>
+&nbsp;
+&nbsp;
+&nbsp;    @Test(priority = 0)
+&nbsp;    public static void myCardscreen(){
+&nbsp;        try {
+<b class="nc">&nbsp;            webDriverWaits.sleep(5000);</b>
+<b class="nc">&nbsp;            MainCall.myCard.movingMycardpage();</b>
+<b class="nc">&nbsp;            MainCall.myCard.myCarddetail();</b>
+<b class="nc">&nbsp;            logStep(&quot;My card page is display&quot;);</b>
+<b class="nc">&nbsp;            MainCall.myCard.carddetailelementsvisibility();</b>
+<b class="nc">&nbsp;            logStep(&quot;All Elements is visible on my Card page&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 1)
+&nbsp;    public static void addedCardwithoutinfo(){
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.myCard.saveCardwithoutinformation();</b>
+<b class="nc">&nbsp;            logStep(&quot;press button without added informaiton&quot;);</b>
+<b class="nc">&nbsp;            MainCall.myCard.addinvaildcardnumber(envGlobals.invalidcardnumber);</b>
+<b class="nc">&nbsp;            logStep(&quot;Run testcase with invaid card&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 2)
+&nbsp;    public static void addInvalidmonth(){
+&nbsp;        try{
+<b class="nc">&nbsp;            MainCall.myCard.addinvailddate(envGlobals.indate);</b>
+<b class="nc">&nbsp;            logStep(&quot;added the invalid month and year and verify the error message&quot;);</b>
+<b class="nc">&nbsp;            MainCall.myCard.addexpiredate(envGlobals.expiredate);</b>
+<b class="nc">&nbsp;            logStep(&quot;expire date is added in field&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority =3)
+&nbsp;    public static void addValidcardholdername(){
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.myCard.addcardholdername(envGlobals.cardholdername);</b>
+<b class="nc">&nbsp;            logStep(&quot;card holder name is added&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 4, description = &quot;Add the Vaild CVV&quot;)
+&nbsp;    public static void addValidCVV(){
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.myCard.addvalidCvv(envGlobals.invaidCVv,envGlobals.vaildcardnumber,envGlobals.validdate,envGlobals.cardholdername);</b>
+<b class="nc">&nbsp;            System.out.println(&quot;CVV is added Sucessfully&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 5, description = &quot;Add the Vaild card&quot;)
+&nbsp;    public static void addCompletemycard(){
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.myCard.addvMyCard(envGlobals.invaidCVv,envGlobals.vaildcardnumber,envGlobals.validdate,envGlobals.cardholdername);</b>
+<b class="nc">&nbsp;            logStep(&quot;card is added sucessfully&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+&nbsp;
+&nbsp;        }
+&nbsp;        finally {
+<b class="nc">&nbsp;            MainCall.basicFlows.moveBack();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

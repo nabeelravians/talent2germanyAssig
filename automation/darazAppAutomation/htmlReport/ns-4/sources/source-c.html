@@ -1,0 +1,242 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > RideDetailPage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: RideDetailPage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">RideDetailPage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    25%
+  </span>
+  <span class="absValue">
+    (2/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    36%
+  </span>
+  <span class="absValue">
+    (27/75)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;import General.*;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.openqa.selenium.NoSuchElementException;
+&nbsp;import org.openqa.selenium.WebElement;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;import static utils.LogHelper.logStep;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;
+<b class="fc">&nbsp;public class RideDetailPage {</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By ridehitory = By.xpath(&quot;//androidx.recyclerview.widget.RecyclerView[@resource-id=\&#39;me.com.easytaxi:id/recyclerView\&#39;]/android.view.ViewGroup[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By ridedetailtitle = By.id(appPackageValue + &quot;txtRideDetails&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By rideGooglemap = By.xpath(&quot;//android.widget.FrameLayout[@resource-id=\&#39;me.com.easytaxi:id/mapContainer\&#39;]/android.widget.FrameLayout/android.widget.FrameLayout&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By rideDatetext = By.id(appPackageValue + &quot;txtRideDate&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By pickupaddress = By.id(appPackageValue + &quot;llPickupAddressDisplay&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By destinationaddress = By.id(appPackageValue + &quot;llDestinationAddress&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By imgDot = By.id(appPackageValue + &quot;imgDots&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By cancelledridetext = By.id(appPackageValue + &quot;txtStatusCancelled&quot;);</b>
+<b class="fc">&nbsp;    public static By cancellationfine = By.id(appPackageValue + &quot;txtTimeOrCancellationFine&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By reportIssue = By.id(appPackageValue + &quot;txtReportIssue&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By driverImage=By.id(appPackageValue+&quot;ivDriverImage&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By driverName=By.id(appPackageValue+&quot;txtDriverName&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By rideService=By.id(appPackageValue+&quot;txtRideService&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By driverCar=By.id(appPackageValue+&quot;txtDriverCar&quot;);</b>
+<b class="fc">&nbsp;    public static By rideReceipt=By.id(appPackageValue+&quot;txtDownloadReceipt&quot;);</b>
+<b class="fc">&nbsp;    public static By rideItems = By.id(appPackageValue+&quot;txtStatus&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By driverimage=By.id(appPackageValue+&quot;ivDriver&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By experencetext=By.id(appPackageValue+&quot;tvExperience&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By ratingbtn=By.id(appPackageValue+&quot;rbRating&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By ratingFeedbacktext=By.id(appPackageValue+&quot;tvFeedback&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By shapingicons=By.xpath(&quot;(//android.widget.ImageView[@resource-id=&#39;me.com.easytaxi:id/ivShapeable&#39;])[2]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By wrongcartext=By.xpath(&quot;//android.widget.RadioButton[@text=&#39;Wrong Car&#39;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By leaveComment=By.id(appPackageValue+&quot;etComment&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By paymenticontext=By.id(appPackageValue+&quot;tvPayment&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By ridefare=By.id(appPackageValue+&quot;tvFare&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By submitbtn=By.id(appPackageValue+&quot;btnSubmit&quot;);</b>
+&nbsp;
+&nbsp;    public void movingRideDetail() {
+<b class="nc">&nbsp;        GenericFunctions.tap(SideNavPage.profileIcon);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(SideNavPage.myRides);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void DetailPage() {
+&nbsp;        try {
+<b class="nc">&nbsp;            if(GenericFunctions.getText(rideItems).equals(&quot;Cancelled&quot;)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(rideItems);</b>
+<b class="nc">&nbsp;                combinefunctions();</b>
+<b class="nc">&nbsp;                handleCancelledRide();</b>
+<b class="nc">&nbsp;                logStep(&quot;Ride is Cancelled Status&quot;);</b>
+<b class="nc">&nbsp;            }else if (GenericFunctions.getText(rideItems).equals(&quot;Completed&quot;)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(rideItems);</b>
+<b class="nc">&nbsp;                skipdetailpopup();</b>
+&nbsp;                //GenericFunctions.tap(GenericFunctions.skipButton);
+<b class="nc">&nbsp;                combinefunctions();</b>
+<b class="nc">&nbsp;                handlePassStatus();</b>
+<b class="nc">&nbsp;                logStep(&quot;Ride is Passed status&quot;);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+&nbsp;
+<b class="nc">&nbsp;            logStep(&quot;NO run this code&quot;);</b>
+&nbsp;            // Handle NoSuchElementException
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(reportIssue), &quot;Report an issue with this ride&quot;);</b>
+<b class="nc">&nbsp;        logStep(&quot;Report an issue text is appear on Screen&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void handleCancelledRide(){
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cancelledridetext);</b>
+<b class="nc">&nbsp;        logStep(&quot;Cancellation text is displayed&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cancellationfine);</b>
+<b class="nc">&nbsp;        logStep(&quot;Fine is appear on Screen&quot;);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void handlePassStatus(){
+&nbsp;
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(driverImage);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(driverName);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(rideService);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(driverCar);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(rideReceipt);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void combinefunctions(){
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(GenericFunctions.backButton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(ridedetailtitle), &quot;Ride details&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(rideGooglemap);</b>
+<b class="nc">&nbsp;        logStep(&quot;Map is Visible&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(rideDatetext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(pickupaddress);</b>
+<b class="nc">&nbsp;        logStep(&quot;Pickup address is displayed&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(destinationaddress);</b>
+<b class="nc">&nbsp;        logStep(&quot;destination address is displayed&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(imgDot);</b>
+<b class="nc">&nbsp;        logStep(&quot;Image dot is displayed&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void skipdetailpopup(){
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(driverimage);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(experencetext),&quot;How was your experience with Shaheer Live Driver&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(ratingbtn);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(ratingFeedbacktext),&quot;What could have been better?&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(shapingicons);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(wrongcartext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(leaveComment);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(paymenticontext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(ridefare);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(submitbtn);</b>
+&nbsp;    }
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

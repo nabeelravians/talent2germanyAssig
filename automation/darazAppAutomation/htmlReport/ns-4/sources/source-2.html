@@ -1,0 +1,749 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > EditProfilePage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: EditProfilePage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EditProfilePage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    5.9%
+  </span>
+  <span class="absValue">
+    (2/34)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    15.8%
+  </span>
+  <span class="absValue">
+    (62/393)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.envGlobals;
+&nbsp;import General.webDriverFactory;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.openqa.selenium.NoSuchElementException;
+&nbsp;import org.openqa.selenium.WebElement;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;import static utils.LogHelper.logStep;
+&nbsp;
+<b class="fc">&nbsp;public class EditProfilePage {</b>
+&nbsp;
+&nbsp;    //public static By EditProfit= By.id(appPackageValue+&quot;txtEditProfile&quot;);
+&nbsp;
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    public static By Editprofileheadedtext = By.id(appPackageValue + &quot;txtEditProfile&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By iconname = By.id(appPackageValue + &quot;iv_left_icon&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By nameheading = By.id(appPackageValue + &quot;tv_heading&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By emailicon=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[2]&quot;);</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    public static By placeholdertxtforall = By.id(appPackageValue + &quot;tvDescription&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By addingnamefield = By.id(appPackageValue + &quot;edtName&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Savebtnnamefield = By.id(appPackageValue + &quot;btnSave&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Emailiconname = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.ImageView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Emailheading = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.TextView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Gendericon = By.xpath(&quot;//android.view.ViewGroup[4]/android.widget.ImageView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By GenderTitle = By.xpath(&quot;//android.view.ViewGroup[4]/android.widget.TextView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By GenderMale = By.xpath(&quot;//android.view.ViewGroup[1]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By GenderFemale = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Gendernopefer = By.xpath(&quot;//android.view.ViewGroup[3]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By GenderCancel = By.id(appPackageValue + &quot;tvCancel&quot;);</b>
+<b class="fc">&nbsp;    public static By GenderOK = By.id(appPackageValue + &quot;tvOk&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Educationicon = By.xpath(&quot;//android.view.ViewGroup[5]/android.widget.ImageView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Educationtitle = By.xpath(&quot;//android.view.ViewGroup[5]/android.widget.TextView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By EducationhighSchoolrd = By.xpath(&quot;//android.view.ViewGroup[1]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By EducationDiplomard = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.RadioButton&quot;);</b>
+<b class="fc">&nbsp;    public static By Educationundergratuate = By.xpath(&quot;//android.view.ViewGroup[3]/android.widget.RadioButton&quot;);</b>
+<b class="fc">&nbsp;    public static By EducationPostGraduate = By.xpath(&quot;//android.view.ViewGroup[4]/android.widget.RadioButton&quot;);</b>
+<b class="fc">&nbsp;    public static By EducationBechelor = By.xpath(&quot;//android.view.ViewGroup[5]/android.widget.RadioButton&quot;);</b>
+<b class="fc">&nbsp;    public static By Educationdidnotfinsh = By.xpath(&quot;//android.view.ViewGroup[6]/android.widget.RadioButton&quot;);</b>
+<b class="fc">&nbsp;    public static By Employmenticon = By.xpath(&quot;//android.view.ViewGroup[6]/android.widget.ImageView[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By Employmenttitle = By.xpath(&quot;//android.view.ViewGroup[6]/android.widget.TextView[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By Employmentclicks = By.xpath(&quot;//androidx.recyclerview.widget.RecyclerView[1]/android.view.ViewGroup[6]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Employmentselfpopup = By.xpath(&quot;//android.view.ViewGroup[1]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By EmploymentCompanyEmployeepopup = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Employmentpublicemployee = By.xpath(&quot;//android.view.ViewGroup[3]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By EmploymentUnemployed = By.xpath(&quot;//android.view.ViewGroup[4]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By statucicon = By.xpath(&quot;//android.view.ViewGroup[7]/android.widget.ImageView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Maritalstatustitle = By.xpath(&quot;//android.view.ViewGroup[7]/android.widget.TextView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Maritalstatus = By.xpath(&quot;//androidx.recyclerview.widget.RecyclerView[1]/android.view.ViewGroup[7]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Maritalsingle = By.xpath(&quot;//android.view.ViewGroup[1]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By MaritalMarried = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.RadioButton&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By resetinfotxt = By.id(appPackageValue + &quot;txtResetInfo&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Mobilenumbertxt = By.id(appPackageValue + &quot;tv_heading&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By editphonetxt = By.id(appPackageValue + &quot;tv_right_description&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By mobileclick = By.xpath(&quot;//androidx.recyclerview.widget.RecyclerView[2]/android.view.ViewGroup[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By mobileicon = By.xpath(&quot;//android.view.ViewGroup[1]/android.widget.ImageView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By mobilplaceetxt = By.xpath(&quot;//android.view.ViewGroup[1]/android.widget.TextView[3]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By passwordicon = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.ImageView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By passwordtxt = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.TextView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By passwordplacetxt = By.xpath(&quot;//android.view.ViewGroup[2]/android.widget.TextView[2]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By passwordclick = By.xpath(&quot;//androidx.recyclerview.widget.RecyclerView[2]/android.view.ViewGroup[2]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By deleteaccount = By.id(appPackageValue + &quot;tvDeleteAccount&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By Namerror = By.id(appPackageValue + &quot;textinput_error&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By pageTitle7=By.xpath(&quot;//android.widget.TextView[@resource-id=\&quot;me.com.easytaxi:id/tv_heading\&quot; and @text=\&quot;Email\&quot;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By pageTitle8=By.xpath(&quot;//android.widget.TextView[@resource-id=\&quot;me.com.easytaxi:id/tv_heading\&quot; and @text=\&quot;Gender\&quot;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By pageTitle9=By.xpath(&quot;//android.widget.TextView[@resource-id=\&quot;me.com.easytaxi:id/tv_heading\&quot; and @text=\&quot;Education\&quot;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By pageTitle10=By.xpath(&quot;//android.widget.TextView[@resource-id=\&quot;me.com.easytaxi:id/tv_heading\&quot; and @text=\&quot;Employment type\&quot;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By pageTitle11=By.xpath(&quot;//android.widget.TextView[@resource-id=\&quot;me.com.easytaxi:id/tv_heading\&quot; and @text=\&quot;Marital status\&quot;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By ageicon=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[3]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By ageTexttitle=By.xpath(&quot;//android.widget.TextView[@resource-id=\&quot;me.com.easytaxi:id/tv_heading\&quot; and @text=\&quot;Age\&quot;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By gendericon=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[4]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By educationicon=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[5]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By employmenticon=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[6]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By martialicon=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[7]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By mobileicons=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[8]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By passwordsicon=By.xpath(&quot;(//android.widget.ImageView[@resource-id=\&quot;me.com.easytaxi:id/iv_left_icon\&quot;])[9]&quot;);</b>
+&nbsp;
+&nbsp;
+&nbsp;    public void verifySideMenuEditbtn() {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle4Text(), envGlobals.editProfiletxt);</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(GenericFunctions.pageTitle4)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenericFunctions.pageTitle4);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Edit profile button is displayed and clicked&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyEditProflieallelement() {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.backbtn));</b>
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle4Text(), envGlobals.editProfiletxt);</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Hello world&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(iconname));</b>
+<b class="nc">&nbsp;            Assert.assertTrue((GenericFunctions.isDisplayed(GenericFunctions.pageTitle6)));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.placeHolderTitle));</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Hello world&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(emailicon));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(pageTitle7));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.placeHolderTitle));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(ageicon));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(ageTexttitle));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.placeHolderTitle));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(gendericon));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(pageTitle8));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.placeHolderTitle));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(educationicon));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(pageTitle9));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.placeHolderTitle));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(employmenticon));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(pageTitle10));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.placeHolderTitle));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(martialicon));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(pageTitle11));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.placeHolderTitle));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(mobileicons));</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(passwordsicon));</b>
+<b class="nc">&nbsp;            logStep(&quot;Code edit profile is appear &quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyNameField() {
+&nbsp;        try {
+<b class="nc">&nbsp;            logStep(&quot;Name icon is displayed&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle6Text(), envGlobals.nameText);</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(GenericFunctions.pageTitle6)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenericFunctions.pageTitle6);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Name field is clicked and name title is dispalyed&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyNameDetailPage() {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.pageTitle5));</b>
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle5Text(), envGlobals.nameText);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.backbtn));</b>
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPlaceholderTitleText(),envGlobals.nameplaceholdertext);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.savebtn));</b>
+<b class="nc">&nbsp;            logStep(&quot;Name Detail Screen is verified&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyNameEntering() {
+<b class="nc">&nbsp;        String randomnames=envGlobals.generateRandomName();</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(addingnamefield)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.typeInto(addingnamefield,randomnames);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Name is added&quot;);</b>
+<b class="nc">&nbsp;            String actuallname = GenericFunctions.getText(addingnamefield);</b>
+<b class="nc">&nbsp;            System.out.println(actuallname);</b>
+<b class="nc">&nbsp;            System.out.println(randomnames);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(actuallname, randomnames);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyWrongNameEntering() {
+&nbsp;        try {
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(addingnamefield)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.typeInto(addingnamefield,envGlobals.wrongName);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Wrong Name is added&quot;);</b>
+<b class="nc">&nbsp;            verifyClickingSaveBtn();</b>
+<b class="nc">&nbsp;            String actuallnames = GenericFunctions.getText(Namerror);</b>
+<b class="nc">&nbsp;            System.out.println(actuallnames);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(actuallnames, envGlobals.passengernameerror);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyClickingSaveBtn(){
+&nbsp;        try
+&nbsp;        {
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(Savebtnnamefield)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(Savebtnnamefield);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Save button is clicked&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException ignored){</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verifyEmailHeadingMianPage(){
+&nbsp;        try {
+<b class="nc">&nbsp;           Assert.assertEquals(GenericFunctions.getPageTitleText(pageTitle7),envGlobals.emailtxt);</b>
+<b class="nc">&nbsp;            System.out.println(GenericFunctions.getPageTitleText(pageTitle7));</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(pageTitle7)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(pageTitle7);</b>
+<b class="nc">&nbsp;                logStep(&quot;Click on the Email button&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void emailDetailpage(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.backbtn));</b>
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle5Text(),envGlobals.emailtxt);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPlaceholderTitleText(),envGlobals.emailplaceholdertext);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.savebtn));</b>
+<b class="nc">&nbsp;            logStep(&quot;Email Detail Page is verifed&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyWrongEmailEntering(){
+&nbsp;        try {
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(addingnamefield)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.typeInto(addingnamefield,envGlobals.wrongEmail);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            verifyClickingSaveBtn();</b>
+<b class="nc">&nbsp;            String actucallemail=GenericFunctions.getText(Namerror);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(actucallemail,envGlobals.invaidEmailtext);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verifyEmailEntering(){
+&nbsp;        try {
+&nbsp;
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(addingnamefield)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.typeInto(addingnamefield,envGlobals.correctEmail);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(addingnamefield + &quot;is added&quot;);</b>
+<b class="nc">&nbsp;            String actucallemail=GenericFunctions.getText(addingnamefield);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(actucallemail,envGlobals.correctEmail);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void verifyGenderMain(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitleText(pageTitle8),envGlobals.gendertext);</b>
+<b class="nc">&nbsp;            System.out.println(GenericFunctions.getPageTitleText(pageTitle8));</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(pageTitle8)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(pageTitle8);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Tap on the Gender&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyAgePopup(){
+&nbsp;        try {
+<b class="nc">&nbsp;            GenericFunctions.selectDate(2020, &quot;February&quot;, 28);</b>
+<b class="nc">&nbsp;            WebElement agepopup=webDriverFactory.getDriver().findElement(GenderOK);</b>
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(GenericFunctions.oKButton)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenericFunctions.oKButton);</b>
+<b class="nc">&nbsp;                logStep(&quot;age is selected&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyGenderelement(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenderMale));</b>
+<b class="nc">&nbsp;            logStep(&quot;male title is displayed&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenderFemale));</b>
+<b class="nc">&nbsp;            logStep(&quot;Female title is displayed&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Gendernopefer));</b>
+<b class="nc">&nbsp;            logStep(&quot;Prefer not to say text is appear&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyGenderPopup(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle5Text(),envGlobals.genderTitletext);</b>
+&nbsp;
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(GenderFemale)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenderFemale);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Female button is press&quot;);</b>
+<b class="nc">&nbsp;            String Genderactualtext=GenericFunctions.getText(GenderFemale);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(Genderactualtext,&quot;Female&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyClickGenderPopup(){
+&nbsp;        try{
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.cancelButton));</b>
+<b class="nc">&nbsp;            logStep(&quot;Cancel button is appear on popup&quot;);</b>
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(GenericFunctions.oKButton)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenericFunctions.oKButton);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Ok button is press&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyEducationIcon() {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Educationicon));</b>
+<b class="nc">&nbsp;            logStep(&quot;Education icon is displayed&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyEducationTitleandClick() {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitleText(pageTitle9),envGlobals.educationtext);</b>
+<b class="nc">&nbsp;            System.out.println(GenericFunctions.getPageTitleText(pageTitle9));</b>
+<b class="nc">&nbsp;            logStep(&quot;Education title is displayed&quot;);</b>
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(pageTitle9)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(pageTitle9);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Education field is clicked and popup is appear to you&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyEducationPopupTxt(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle5Text(),envGlobals.educationtitletext);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.pageTitle5));</b>
+<b class="nc">&nbsp;            logStep(&quot;Popup title is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(EducationhighSchoolrd));</b>
+<b class="nc">&nbsp;            logStep(&quot;high School Text is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(EducationDiplomard));</b>
+<b class="nc">&nbsp;            logStep(&quot;Diaploma text is appear &quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Educationundergratuate));</b>
+<b class="nc">&nbsp;            logStep(&quot;Undergraduate text is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(EducationPostGraduate));</b>
+<b class="nc">&nbsp;            logStep(&quot;Post Graduate is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(EducationBechelor));</b>
+<b class="nc">&nbsp;            logStep(&quot;Bechelor text is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Educationdidnotfinsh));</b>
+<b class="nc">&nbsp;            logStep(&quot;Did not finish txt is appear&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verifyClickOnEducationButton(){
+&nbsp;        try {
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(EducationhighSchoolrd)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(EducationhighSchoolrd);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Hight School RadioButton is selected&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(EducationDiplomard)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(EducationDiplomard);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Diploma Radiobutton is selected&quot;);</b>
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(Educationundergratuate)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(Educationundergratuate);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Undergraduate Radiobutton is selected&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(EducationPostGraduate)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(EducationPostGraduate);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Postgraduate Radiobutton is selected&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(EducationBechelor)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(EducationBechelor);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Bachelor degree RadioButton is selected&quot;);</b>
+<b class="nc">&nbsp;            String actucalselectedtext=GenericFunctions.getText(Educationdidnotfinsh);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(actucalselectedtext,&quot;Did not finish high-school&quot;);</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(Educationdidnotfinsh))</b>
+&nbsp;            {
+<b class="nc">&nbsp;                GenericFunctions.tap(Educationdidnotfinsh);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            logStep(&quot; Did not finish high school selected&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verifyEducationCancelAndOkButton(){
+&nbsp;        try{
+<b class="nc">&nbsp;            verifyClickGenderPopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;Ok button is press from Education popup&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verifyEmploymentTypeIcon(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitleText(pageTitle10),envGlobals.employmenttitle);</b>
+<b class="nc">&nbsp;            System.out.println(GenericFunctions.getPageTitleText(pageTitle10));</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(pageTitle10)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(pageTitle10);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyEmploymentPopup(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle5Text(),envGlobals.employmentPopupTitle);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Employmentselfpopup));</b>
+<b class="nc">&nbsp;            logStep(&quot;Self-Employed  is displayed&quot;);</b>
+<b class="nc">&nbsp;            String selftext=GenericFunctions.getText(Employmentselfpopup);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(selftext,&quot;Self-Employed&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(EmploymentCompanyEmployeepopup));</b>
+<b class="nc">&nbsp;            logStep(&quot; Private Company Employee is displayed&quot;);</b>
+<b class="nc">&nbsp;            String privatetxtpopup=GenericFunctions.getText(EmploymentCompanyEmployeepopup);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(privatetxtpopup,&quot;Private Company Employee&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(Employmentpublicemployee));</b>
+<b class="nc">&nbsp;            logStep(&quot;public sector employee is displayed&quot;);</b>
+<b class="nc">&nbsp;            String sectionemployee=GenericFunctions.getText(Employmentpublicemployee);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(sectionemployee,&quot;Public Sector Employee&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(EmploymentUnemployed));</b>
+<b class="nc">&nbsp;            logStep(&quot;UnEmployee is displayed&quot;);</b>
+<b class="nc">&nbsp;            String Unemployee=GenericFunctions.getText(EmploymentUnemployed);</b>
+<b class="nc">&nbsp;            Assert.assertEquals(Unemployee,&quot;Unemployed&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyClickEmploymentPopup(){
+&nbsp;        try {
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(Employmentselfpopup)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(Employmentselfpopup);</b>
+<b class="nc">&nbsp;                logStep(&quot;Self Employee is click by appium&quot;);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(EmploymentCompanyEmployeepopup)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(EmploymentCompanyEmployeepopup);</b>
+<b class="nc">&nbsp;                logStep(&quot;Private Company is click by appium&quot;);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(Employmentpublicemployee)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(Employmentpublicemployee);</b>
+<b class="nc">&nbsp;                logStep( &quot;public sector is click by appium&quot;);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(EmploymentUnemployed)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(EmploymentUnemployed);</b>
+<b class="nc">&nbsp;                logStep(&quot;UnEmployee is click by appium&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyEmploymentPopupClick(){
+&nbsp;        try {
+<b class="nc">&nbsp;            verifyClickGenderPopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;Ok button is clicked &quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyMartialIcon(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(statucicon));</b>
+<b class="nc">&nbsp;            logStep(&quot;Marital status icon is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(pageTitle11));</b>
+<b class="nc">&nbsp;            logStep(&quot;Marital status title is appear&quot;);</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyMaritalClickandTitle(){
+&nbsp;        try {
+<b class="nc">&nbsp;            if(GenericFunctions.isDisplayed(Maritalstatus)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(Maritalstatus);</b>
+<b class="nc">&nbsp;                logStep(&quot;Passenger click on Marital click button&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyMaritalPopupTitle(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertEquals(GenericFunctions.getPageTitle5Text(),envGlobals.martialPopuptitletext);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.pageTitle5));</b>
+<b class="nc">&nbsp;            logStep(&quot;Marital title is appear on popup&quot;);</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(Maritalsingle)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(Maritalsingle);</b>
+<b class="nc">&nbsp;                logStep(&quot;Passenger click on Single checkbox&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyClickOnPopup(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.oKButton));</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(GenericFunctions.oKButton)){</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenericFunctions.oKButton);</b>
+<b class="nc">&nbsp;                logStep(&quot;user click on the OK button&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyResetInfo(){
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(resetinfotxt));</b>
+<b class="nc">&nbsp;            String acttxt=&quot;Reset info&quot;;</b>
+<b class="nc">&nbsp;            Assert.assertEquals(acttxt,&quot;Reset info&quot;);</b>
+<b class="nc">&nbsp;            logStep(&quot;Reset info is appear on the Edit profile&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(mobileicon));</b>
+<b class="nc">&nbsp;            logStep(&quot;Mobile icon is appear&quot;);</b>
+<b class="nc">&nbsp;            String mobileactualtxt=&quot;Mobile number&quot;;</b>
+<b class="nc">&nbsp;            Assert.assertEquals(mobileactualtxt,&quot;Mobile number&quot;);</b>
+<b class="nc">&nbsp;            logStep(&quot;Mobile text is appear &quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(editphonetxt));</b>
+<b class="nc">&nbsp;            logStep(&quot;Phone number is displayed&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(mobilplaceetxt));</b>
+<b class="nc">&nbsp;            logStep(&quot;Placeholder text is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(passwordicon));</b>
+<b class="nc">&nbsp;            logStep(&quot;password icon&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(passwordtxt));</b>
+<b class="nc">&nbsp;            logStep(&quot;Password txt is appear&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(passwordplacetxt));</b>
+<b class="nc">&nbsp;            logStep(&quot;Placeholder text is appeared&quot;);</b>
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(deleteaccount));</b>
+<b class="nc">&nbsp;            logStep(&quot;delete account is appear&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyClickMobileButtonandPassword() {
+&nbsp;        try {
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(mobileclick)) {</b>
+<b class="nc">&nbsp;                logStep(&quot;User click on Mobile number&quot;);</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(mobileclick);</b>
+<b class="nc">&nbsp;                logStep(&quot;mobile number is clicked&quot;);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(GenericFunctions.backbtn)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenericFunctions.backbtn);</b>
+<b class="nc">&nbsp;                logStep(&quot;back button is clicked&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            WebElement passwordclicks = webDriverFactory.getDriver().findElement(passwordclick);</b>
+<b class="nc">&nbsp;            passwordclicks.click();</b>
+<b class="nc">&nbsp;            logStep(&quot;user  click on password&quot;);</b>
+<b class="nc">&nbsp;            if (GenericFunctions.isDisplayed(GenericFunctions.backbtn)) {</b>
+<b class="nc">&nbsp;                GenericFunctions.tap(GenericFunctions.backbtn);</b>
+<b class="nc">&nbsp;                logStep(&quot;back click from password screen&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;        public void addPreviousEmailBack(){
+&nbsp;            try {
+&nbsp;
+<b class="nc">&nbsp;                if (GenericFunctions.isDisplayed(addingnamefield)) {</b>
+<b class="nc">&nbsp;                    GenericFunctions.typeInto(addingnamefield,envGlobals.passengerLoginValidEmail);</b>
+<b class="nc">&nbsp;                    verifyClickingSaveBtn();</b>
+&nbsp;                }
+<b class="nc">&nbsp;            }catch (NoSuchElementException e){</b>
+<b class="nc">&nbsp;                e.getStackTrace();</b>
+<b class="nc">&nbsp;            }</b>
+&nbsp;        }
+&nbsp;}
+&nbsp;
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,292 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > OnboardingPage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: OnboardingPage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">OnboardingPage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    8.3%
+  </span>
+  <span class="absValue">
+    (2/24)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    23.5%
+  </span>
+  <span class="absValue">
+    (20/85)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.webDriverFactory;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.openqa.selenium.NoSuchElementException;
+&nbsp;import org.openqa.selenium.WebElement;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import java.util.Arrays;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;import static utils.LogHelper.logStep;
+&nbsp;
+<b class="fc">&nbsp;public class OnboardingPage {</b>
+<b class="fc">&nbsp;    public static By onBoardingImage = By.id(appPackageValue+&quot;onboardCar&quot;);</b>
+<b class="fc">&nbsp;    public static By onBoardingTitle = By.id(appPackageValue+&quot;onBoardText&quot;);</b>
+<b class="fc">&nbsp;    public static By onBoardingButton = By.id(appPackageValue+&quot;btnLogin&quot;);</b>
+<b class="fc">&nbsp;    public static By onBoardingOrText = By.id(appPackageValue+&quot;orLabel&quot;);</b>
+<b class="fc">&nbsp;    public static By onBoardingSignInWithFB = By.id(appPackageValue+&quot;signInFB&quot;);</b>
+<b class="fc">&nbsp;    public static By onBoardingCreateAccountLink = By.id(appPackageValue+&quot;createAccount&quot;);</b>
+<b class="fc">&nbsp;    public static By getStartedBtn = By.id(appPackageValue+&quot;btnGetStarted&quot;);</b>
+<b class="fc">&nbsp;    public static By tutorialScreenTitleText = By.xpath(&quot;//android.widget.TextView[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By tutorialScreenDescriptionText = By.xpath(&quot;//android.widget.TextView[2]&quot;);</b>
+<b class="fc">&nbsp;    public  static By onBoardingPageTitle = By.id(appPackageValue+&quot;onBoardText&quot;);</b>
+<b class="fc">&nbsp;    public static By signInBtn = By.id(appPackageValue+&quot;btnLogin&quot;);</b>
+&nbsp;
+&nbsp;    //New Onboarding flows
+<b class="fc">&nbsp;    public static By firstSliderText = By.xpath(&quot;//*[@text=&#39;The most affordable app for your needs&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By secondSliderText = By.xpath(&quot;//*[@text=&#39;Choose where to go&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By thirdSliderText = By.xpath(&quot;//*[@text=&#39;Confirm your pickup&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By fourthSliderText = By.xpath(&quot;//*[@text=&#39;Confirm booking&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By splashScreen = By.xpath(&quot;/hierarchy/android.widget.FrameLayout[4]//android.widget.ImageView&quot;);</b>
+<b class="fc">&nbsp;    public static By phoneInputField = By.xpath(&quot;//*[@text=&#39;Continue with phone&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By continueWithFB = By.xpath(&quot;//*[@text=&#39;Continue with Facebook&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By loginPageTitle = By.xpath(&quot;//*[@text=&#39;Enter your email or number&#39;]&quot;);</b>
+&nbsp;
+&nbsp;    // New Onboarding Flows
+&nbsp;    public void verify1stOnboardingScreenAppear()
+&nbsp;    {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(firstSliderText),&quot;First Slider not displayed&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        catch (NoSuchElementException | AssertionError e)</b>
+&nbsp;        {
+<b class="nc">&nbsp;            General.baseTest.failTest();</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Assertion failed for : &quot; + Arrays.toString(e.getStackTrace()));</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verify2ndOnboardingScreenAppear()
+&nbsp;    {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(secondSliderText));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException | AssertionError e)</b>
+&nbsp;        {
+<b class="nc">&nbsp;            General.baseTest.failTest();</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Assertion failed for : &quot; + Arrays.toString(e.getStackTrace()));</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;    }
+&nbsp;    public void verify3rdOnboardingScreenAppear()
+&nbsp;    {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(thirdSliderText));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException | AssertionError e)</b>
+&nbsp;        {
+<b class="nc">&nbsp;            General.baseTest.failTest();</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Assertion failed for : &quot; + Arrays.toString(e.getStackTrace()));</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verify4thOnboardingScreenAppear()
+&nbsp;    {
+&nbsp;        try {
+<b class="nc">&nbsp;            Assert.assertTrue(GenericFunctions.isDisplayed(fourthSliderText));</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException | AssertionError e)</b>
+&nbsp;        {
+<b class="nc">&nbsp;            General.baseTest.failTest();</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Assertion failed for : &quot; + Arrays.toString(e.getStackTrace()));</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    public void verifySplashScreen()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(splashScreen));</b>
+&nbsp;    }
+&nbsp;    public void verifyContinueWithPhoneInputFieldShown()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(continueWithFB));</b>
+&nbsp;    }
+&nbsp;    public void verifyContinueWithFBInputFieldShown()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(continueWithFB));</b>
+&nbsp;    }
+&nbsp;    public void verifyLoginPageTitle()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(loginPageTitle));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void tapOnContinueWithPhoneInputField()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(phoneInputField);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyOnboardingImageAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        WebElement image =  webDriverFactory.getDriver().findElement(onBoardingImage);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(image.isDisplayed());</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Onboard car image appeared*************&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifySignInBtnAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        String actualTitle = GenericFunctions.getText(onBoardingButton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualTitle,&quot;Sign In&quot;);</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Onboard Signin Button verified*************&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyOrLabelAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        String actualTitle = GenericFunctions.getText(onBoardingOrText);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualTitle,&quot;Or sign in with&quot;);</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Onboard or text/lable verified*************&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifySignInFbBtnAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        WebElement fbIcon =  webDriverFactory.getDriver().findElement(onBoardingSignInWithFB);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(fbIcon.isDisplayed());</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Onboard Sigin with fb button verified*************&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyRegisterAccountShown()
+&nbsp;    {
+<b class="nc">&nbsp;        String actualText = GenericFunctions.getText(onBoardingCreateAccountLink);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualText,&quot;Don&#39;t have an account? Register&quot;);</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Onboard create account text verified*************&quot;);</b>
+&nbsp;    }
+&nbsp;    public void tapGetStartedButton()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(getStartedBtn);</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Get started button clicked*************&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyTutorialDescriptionText(String text)
+&nbsp;    {
+&nbsp;        String actualText;
+&nbsp;        String expectedText;
+<b class="nc">&nbsp;        expectedText = text;</b>
+<b class="nc">&nbsp;        actualText = GenericFunctions.getText(tutorialScreenDescriptionText);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualText,expectedText);</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Onboarding screen description verified*************&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyGetStartedBtnAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        WebElement getStartBtn = webDriverFactory.getDriver().findElement(getStartedBtn);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(getStartBtn.isDisplayed());</b>
+&nbsp;    }
+&nbsp;    public void verifyTutorialScreenTitleText(String text)
+&nbsp;    {
+&nbsp;        String actualText;
+&nbsp;        String expectedText;
+<b class="nc">&nbsp;        expectedText = text;</b>
+<b class="nc">&nbsp;        actualText = GenericFunctions.getText(tutorialScreenTitleText);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualText,expectedText);</b>
+<b class="nc">&nbsp;        logStep(&quot;Onboarding screen title verified&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyOnboardingScreenTitle()
+&nbsp;    {
+<b class="nc">&nbsp;        String title = GenericFunctions.getText(onBoardingTitle);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(title,&quot;The most affordable app for your needs&quot;);</b>
+<b class="nc">&nbsp;        logStep(&quot;Onboarding screen title verified&quot;);</b>
+&nbsp;    }
+&nbsp;    public void tapSignInBtn()
+&nbsp;    {
+<b class="nc">&nbsp;        webDriverWaits.visibilityOfElementLocated(signInBtn);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(signInBtn);</b>
+<b class="nc">&nbsp;        logStep(&quot;Tap SignIn Button&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyOnboardingScreenElementsAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        verifyOnboardingImageAppear();</b>
+<b class="nc">&nbsp;        verifyOnboardingScreenTitle();</b>
+<b class="nc">&nbsp;        verifySignInBtnAppear();</b>
+<b class="nc">&nbsp;        verifyOrLabelAppear();</b>
+<b class="nc">&nbsp;        verifySignInFbBtnAppear();</b>
+<b class="nc">&nbsp;        verifyRegisterAccountShown();</b>
+&nbsp;    }
+&nbsp;    public void tapOnRegisterAccount()
+&nbsp;    {
+&nbsp;       // GenericFunctions.tap(onBoardingCreateAccountLink);
+<b class="nc">&nbsp;    }</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

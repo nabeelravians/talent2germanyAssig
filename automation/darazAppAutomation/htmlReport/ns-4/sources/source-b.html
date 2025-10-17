@@ -1,0 +1,149 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > RideConfirmationDriverDetailsPage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: RideConfirmationDriverDetailsPage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">RideConfirmationDriverDetailsPage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (2/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (6/18)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;import static General.webDriverFactory.driver;
+&nbsp;
+<b class="fc">&nbsp;public class RideConfirmationDriverDetailsPage {</b>
+<b class="fc">&nbsp;    public static By driverDetailsScreen = By.id(appPackageValue+&quot;bottomSheetDriverDetails&quot;);</b>
+<b class="fc">&nbsp;    public static By callBtn = By.xpath(&quot;//android.view.View[@content-desc=&#39;Call&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By messageBtn = By.xpath(&quot;//android.view.View[@content-desc=&#39;Message&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By whatsappBtn = By.xpath(&quot;//android.view.View[@content-desc=&#39;Whatsapp&#39;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By messagesScreen = By.id(appPackageValue+&quot;rlMessageToolbar&quot;);</b>
+&nbsp;
+&nbsp;
+&nbsp;    public void isDriverDetailsScreenAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(driverDetailsScreen);</b>
+&nbsp;    }
+<b class="nc">&nbsp;    public void isCallBtnDisplayed(){ GenericFunctions.isDisplayed(callBtn);}</b>
+<b class="nc">&nbsp;    public void isMessageBtnDisplayed(){ GenericFunctions.isDisplayed(messageBtn);}</b>
+<b class="nc">&nbsp;    public void isWhatsappBtnDisplayed(){ GenericFunctions.isDisplayed(whatsappBtn);}</b>
+<b class="nc">&nbsp;    public void tapMessageButton(){GenericFunctions.tap(messageBtn);}</b>
+<b class="nc">&nbsp;    public void tapCallButton(){GenericFunctions.tap(callBtn);}</b>
+<b class="nc">&nbsp;    public void tapWhatsappButton(){GenericFunctions.tap(whatsappBtn);}</b>
+&nbsp;    public void isWhatsappOpen()
+&nbsp;    {
+<b class="nc">&nbsp;        boolean isWhatsAppOpened = Objects.equals(driver.getCurrentPackage(), &quot;com.whatsapp&quot;);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(isWhatsAppOpened);</b>
+&nbsp;    }
+&nbsp;    public void isCallDialerOpen()
+&nbsp;    {
+<b class="nc">&nbsp;        boolean isCallerAppOpened = Objects.equals(driver.getCurrentPackage(), &quot;com.samsung.android.dialer&quot;);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(isCallerAppOpened);</b>
+&nbsp;    }
+&nbsp;    public void isMessagesScreenOpen()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(messagesScreen));</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

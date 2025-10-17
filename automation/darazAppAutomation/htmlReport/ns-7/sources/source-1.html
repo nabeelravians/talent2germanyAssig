@@ -1,0 +1,390 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > EditProfileTest</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Testcases.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: EditProfileTest (Testcases.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EditProfileTest</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3.8%
+  </span>
+  <span class="absValue">
+    (1/26)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0.7%
+  </span>
+  <span class="absValue">
+    (1/144)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Testcases.Android.Passenger;
+&nbsp;
+&nbsp;import General.MainCall;
+&nbsp;import General.baseTest;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.testng.annotations.Test;
+&nbsp;
+&nbsp;import java.util.NoSuchElementException;
+&nbsp;
+<b class="fc">&nbsp;public class EditProfileTest extends baseTest {</b>
+&nbsp;
+&nbsp;    @Test(priority = 0, description = &quot;Click on the side menu from passenger app&quot;)
+&nbsp;    public static void verifySideMenu() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.sideNavPage.tapProfileIcon();</b>
+<b class="nc">&nbsp;            webDriverWaits.sleep(5000);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifySideMenuEditbtn();</b>
+<b class="nc">&nbsp;            logStep(&quot;SideMenu is clicked Successfully&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 1, description = &quot;Verify the edit profile title&quot;)
+&nbsp;    public static void verifyEditProfilePageTitle() {
+&nbsp;        try {
+&nbsp;
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEditProflieallelement();</b>
+<b class="nc">&nbsp;            logStep(&quot;Edit profile All element is appear and verified&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 2, description = &quot;Verify the Name field&quot;)
+&nbsp;    public static void verifNamefield() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyNameField();</b>
+<b class="nc">&nbsp;            logStep(&quot;Reaches to Name field&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 3, description = &quot;Verify the Name detail page&quot;)
+&nbsp;    public static void verifyNameDetail() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyNameDetailPage();</b>
+<b class="nc">&nbsp;            logStep(&quot;Go to Name detail Screen&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 4,description = &quot;Verify by entering Wrong name&quot;)
+&nbsp;    public static void verifyWrongNameEnter() {
+<b class="nc">&nbsp;        MainCall.editprofilepage.verifyWrongNameEntering();</b>
+<b class="nc">&nbsp;        logStep(&quot;Error message comes for invalid message&quot;);</b>
+<b class="nc">&nbsp;        MainCall.editprofilepage.verifyClickingSaveBtn();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 5, description = &quot;Add the passenger name&quot;)
+&nbsp;    public static void verifyNameEnter() {
+&nbsp;        try {
+&nbsp;
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyNameEntering();</b>
+<b class="nc">&nbsp;            logStep(&quot;Passenger name is added&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 6,description = &quot;Verify the save button by clicking&quot;)
+&nbsp;    public static void verifyClickSaveBtn() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickingSaveBtn();</b>
+<b class="nc">&nbsp;            logStep(&quot;Clicking Save button&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 7, description = &quot;Verify the Email heading&quot;)
+&nbsp;    public static void verifyEmailHeading() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEmailHeadingMianPage();</b>
+<b class="nc">&nbsp;            logStep(&quot;Email icon and heading is displayed&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 8,description = &quot;Adding wrong email&quot;)
+&nbsp;    public static void verifyWrongAddingEmail() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.emailDetailpage();</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyWrongEmailEntering();</b>
+<b class="nc">&nbsp;            logStep(&quot;Wrong Email is added&quot;);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickingSaveBtn();</b>
+<b class="nc">&nbsp;            logStep(&quot;Save button is clicked from Email page&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 9,description = &quot;Add correct email and save&quot;)
+&nbsp;    public static void verifyAddingEmail() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEmailEntering();</b>
+<b class="nc">&nbsp;            logStep(&quot;Email is added&quot;);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickingSaveBtn();</b>
+<b class="nc">&nbsp;            logStep(&quot;Save button is clicked from Email page&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;        }
+&nbsp;        finally {
+<b class="nc">&nbsp;            MainCall.editprofilepage.addPreviousEmailBack();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 10, description = &quot;verify gender title&quot;)
+&nbsp;    public static void verifyGenderTitle() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyGenderMain();</b>
+<b class="nc">&nbsp;            logStep(&quot;Gender icon is displayed and tap on Gender button&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 11, description = &quot;verify gender popup&quot;)
+&nbsp;    public static void verifyGenderPopupText() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyGenderelement();</b>
+<b class="nc">&nbsp;            logStep(&quot;All elements is visiblity on gender popup&quot;);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyGenderPopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;Gender popup all elements is appear &amp; specific field is clicked&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 12, description = &quot;click on gender popup&quot;)
+&nbsp;    public static void verifyGenderTaps() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickGenderPopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;passenger selected the gender&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 13, description = &quot;Verify the Education icon &quot;)
+&nbsp;    public static void verifyiEducationPopup() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEducationIcon();</b>
+<b class="nc">&nbsp;            logStep(&quot; Education icon is appear on Edit profit&quot;);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEducationTitleandClick();</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 14, description = &quot;Verify all educations checkbox appears on popup&quot;)
+&nbsp;    public static void verifyEducationPopuptxt() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEducationPopupTxt();</b>
+<b class="nc">&nbsp;            logStep(&quot;All Radio button is appear in Education poup&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 15, description = &quot;Click on the checkbox one by one&quot;)
+&nbsp;    public static void verifyEducationPopupSelection() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickOnEducationButton();</b>
+<b class="nc">&nbsp;            logStep(&quot;All Radio is clicked one by one&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 16, description =&quot;click on ok button from Eduction popup&quot; )
+&nbsp;    public static void verifyAction() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEducationCancelAndOkButton();</b>
+<b class="nc">&nbsp;            logStep(&quot;Ok button is press&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 17, description = &quot;Verify the Eployment icon&quot;)
+&nbsp;    public static void verifyEmployemtPopupClick() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEmploymentTypeIcon();</b>
+<b class="nc">&nbsp;            logStep(&quot;Employment title is verify and popup is opens&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 18, description = &quot;All checboxes is appears on popup and clickable&quot;)
+&nbsp;    public static void verifyEmploymentRadiosbuttonclick() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEmploymentPopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;All Elements is appear on employment popup&quot;);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickEmploymentPopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;All buttons are clicks by appium for Employment popup&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 19,description = &quot;Click on the ok button&quot;)
+&nbsp;    public static void verifyOkButton() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyEmploymentPopupClick();</b>
+<b class="nc">&nbsp;            logStep(&quot;Ok button is clicked from Employment popup by appium&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 20, description = &quot;verify the title and text is appear on edit profile screen&quot;)
+&nbsp;    public static void verifyMaritalSection() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyMartialIcon();</b>
+<b class="nc">&nbsp;            logStep(&quot;Appears the marital icon&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 21, description = &quot;verify the marital title and click on popup&quot;)
+&nbsp;    public static void verifyClickonPopupandSelect() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyMaritalClickandTitle();</b>
+<b class="nc">&nbsp;            logStep(&quot;passengers click on marital click and popup&quot;);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyMaritalPopupTitle();</b>
+<b class="nc">&nbsp;            logStep(&quot;passenger click the marital&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 22, description = &quot;User click on Ok button&quot;)
+&nbsp;    public static void verifyClickonOkButton() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickOnPopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;user select the value and click on ok button&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        } finally {</b>
+&nbsp;//            MainCall.basicFlows.swipeVerticalCustom(&quot;Down&quot;, 0.2, 0.8);
+&nbsp;//            logStep(&quot;Scroll down into Mobile number&quot;);
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Test(priority = 23, description =&quot;Verify the reset infomation amd click mobile  button and password&quot;)
+&nbsp;    public static void verifyResetInfoSection() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.basicFlows.swipeVerticalCustom(&quot;Down&quot;, 0.2, 0.8);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyResetInfo();</b>
+<b class="nc">&nbsp;            logStep(&quot;Reset info test is runs&quot;);</b>
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyClickMobileButtonandPassword();</b>
+<b class="nc">&nbsp;            logStep(&quot;Passenegr clicks on Mobile number and password section and back to screen&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;        } finally {
+<b class="nc">&nbsp;            MainCall.basicFlows.moveBack();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 24)
+&nbsp;    public static void verifyCalanderPopup() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.editprofilepage.verifyAgePopup();</b>
+<b class="nc">&nbsp;            logStep(&quot;age is selected from calandar&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

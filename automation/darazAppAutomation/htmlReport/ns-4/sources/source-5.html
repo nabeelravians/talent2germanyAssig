@@ -1,0 +1,297 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > MyCardPage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: MyCardPage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MyCardPage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (2/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    24.8%
+  </span>
+  <span class="absValue">
+    (32/129)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.webDriverFactory;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.checkerframework.checker.units.qual.Time;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.openqa.selenium.WebDriver;
+&nbsp;import org.openqa.selenium.WebElement;
+&nbsp;import org.openqa.selenium.interactions.Actions;
+&nbsp;import org.openqa.selenium.support.ui.Wait;
+&nbsp;import org.openqa.selenium.support.ui.WebDriverWait;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.lang.management.GarbageCollectorMXBean;
+&nbsp;import java.time.Duration;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;import static General.envGlobals.*;
+&nbsp;
+<b class="fc">&nbsp;public class MyCardPage {</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By myCardheading = By.id(appPackageValue + &quot;txtMyCardHeading&quot;);</b>
+<b class="fc">&nbsp;    public static By paymentmethodheading = By.id(appPackageValue + &quot;txtPaymentMethodLabel&quot;);</b>
+<b class="fc">&nbsp;    public static By addnewlabel = By.id(appPackageValue + &quot;txtAddNewLabel&quot;);</b>
+<b class="fc">&nbsp;    public static By Addnewcardheading = By.xpath(&quot;//android.widget.TextView[@text=&#39;Add New Card&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By cardicon = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.widget.ImageView&quot;);</b>
+<b class="fc">&nbsp;    public static By cardplaceholdertext = By.xpath(&quot;//android.widget.TextView[@text=&#39;Card number&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By cardfield = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[1]/android.widget.EditText/android.view.View&quot;);</b>
+<b class="fc">&nbsp;    public static By monthplaceholdertext = By.xpath(&quot;//android.widget.TextView[@text=&#39;MM/YY&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By monthicon = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[2]/android.widget.ImageView[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By monthiconpopuptext = By.xpath(&quot;//android.widget.TextView[@text=&#39;Expiration date can be found on the front of your card, usually under the card number&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By monthiconpopupcloseicon = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[2]/android.view.View/android.widget.ImageView&quot;);</b>
+<b class="fc">&nbsp;    public static By monthfield = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[2]/android.widget.EditText[1]/android.view.View&quot;);</b>
+<b class="fc">&nbsp;    public static By cVVplaceholdertext = By.xpath(&quot;//android.widget.TextView[@text=&#39;CVV&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By cVVicon = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[2]/android.widget.ImageView[2]&quot;);</b>
+<b class="fc">&nbsp;    public static By cvvpopuptext = By.xpath(&quot;//android.widget.TextView[@text=&#39;CVV is the 3-digit security code usually found on the back of your card&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By cvvpopupiconclose = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[2]/android.view.View/android.widget.ImageView&quot;);</b>
+<b class="fc">&nbsp;    public static By cvvfield = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[2]/android.widget.EditText[2]/android.view.View&quot;);</b>
+<b class="fc">&nbsp;    public static By cardholdernameplaceholdertext = By.xpath(&quot;//android.widget.TextView[@text=&#39;Card holder’s name&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By cardholdernamefield = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[3]/android.widget.EditText/android.view.View&quot;);</b>
+<b class="fc">&nbsp;    public static By cardicons = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.widget.ImageView[2]&quot;);</b>
+<b class="fc">&nbsp;    public static By parymentsecuredicon = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[4]/android.view.View/android.widget.ImageView&quot;);</b>
+<b class="fc">&nbsp;    public static By paymentsecuritytext = By.xpath(&quot;//android.widget.TextView[@text=&#39;Your payment details are stored securely&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By addcardbutton = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View[5]/android.view.View/android.view.View&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By cardvaildationmessage = By.xpath(&quot;//android.widget.TextView[@text=&#39;This card number seems invalid or not supported&#39;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By mmyyvaildationmessage = By.xpath(&quot;//android.widget.TextView[@text=&#39;Please enter date in month/year format (e.g. 04/19)&#39;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By cVVvaildationmessage = By.xpath(&quot;//android.widget.TextView[@text=&#39;Please enter CVV code&#39;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By cardholdervaildationmessage = By.xpath(&quot;//android.widget.TextView[@text=&#39;Please enter Card Holder Name&#39;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By backbuttonnewcarddetailScreen = By.xpath(&quot;//androidx.compose.ui.platform.ComposeView/android.view.View/android.widget.ImageView[1]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By expireText = By.xpath(&quot;//android.widget.TextView[@text=&#39;Card is expired&#39;]&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By savedpopupafterclickaddcardbtn=By.xpath(&quot;//android.widget.RelativeLayout[@resource-id=&#39;me.com.easytaxi:id/mainLayout&#39;]/android.widget.LinearLayout&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By outsidepopup=By.xpath(&quot;//android.widget.TextView[@resource-id=&#39;me.com.easytaxi:id/snackbar_text&#39;]&quot;);</b>
+&nbsp;
+&nbsp;    public void movingMycardpage() {
+<b class="nc">&nbsp;        GenericFunctions.tap(SideNavPage.profileIcon);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(SideNavPage.myCards);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void myCarddetail() {
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(GenericFunctions.backbtn);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(myCardheading);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(paymentmethodheading);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void carddetailelementsvisibility() {
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(Addnewcardheading);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cardicon);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cardplaceholdertext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cardfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(monthplaceholdertext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(monthicon);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(monthfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cVVplaceholdertext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cVVicon);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cvvfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cardholdernameplaceholdertext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cardholdernamefield);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(cardicons);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(parymentsecuredicon);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(paymentsecuritytext);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(addcardbutton);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void saveCardwithoutinformation() {
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cardvaildationmessage), &quot;This card number seems invalid or not supported&quot;);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(mmyyvaildationmessage), &quot;Please enter date in month/year format (e.g. 04/19)&quot;);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cVVvaildationmessage), &quot;Please enter CVV code&quot;);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cardholdervaildationmessage), &quot;Please enter Card Holder Name&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addinvaildcardnumber(String ivcardnumber) {
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cardfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(ivcardnumber);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cardvaildationmessage), &quot;This card number seems invalid or not supported&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addinvailddate(String wrongdate) {
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(monthfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(wrongdate);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(mmyyvaildationmessage), &quot;Please enter date in month/year format (e.g. 04/19)&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addexpiredate(String expiredate) {
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(monthfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(expiredate);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(expireText), &quot;Card is expired&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addvalidCvv(String inCvv, String cn, String da, String hn) {
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cardfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(cn);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(monthfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(da);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cardholdernamefield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(hn);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cVVvaildationmessage), &quot;Please enter CVV code&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cvvfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(inCvv);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(GenericFunctions.cancelBtn);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addcardholdername(String holdername) {
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cardholdernamefield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(holdername);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;    public void addvMyCard(String inCvvs, String cns, String das, String hns) {
+<b class="nc">&nbsp;        GenericFunctions.tap(addnewlabel);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cardfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(cns);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(monthfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(das);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cardholdernamefield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(hns);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cVVvaildationmessage), &quot;Please enter CVV code&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(cvvfield);</b>
+<b class="nc">&nbsp;        GenericFunctions.allowActions(inCvvs);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().hideKeyboard();</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(addcardbutton);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(GenericFunctions.pageTitle2), &quot;Do you want to use card ending 5100?&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(GenericFunctions.cancelBtn);</b>
+<b class="nc">&nbsp;        GenericFunctions.isDisplayed(GenericFunctions.yesBtn);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(GenericFunctions.yesBtn);</b>
+<b class="nc">&nbsp;        GenericFunctions.timevisibiletillelement(savedpopupafterclickaddcardbtn);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(outsidepopup),&quot;Sorry an error occurred while processing this transaction&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.timevisibiletillelement(outsidepopup);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(backbuttonnewcarddetailScreen);</b>
+<b class="nc">&nbsp;        System.out.print(&quot;Click on back button&quot;);</b>
+&nbsp;    }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

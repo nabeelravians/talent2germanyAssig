@@ -1,0 +1,203 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > loginTest</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">Testcases.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: loginTest (Testcases.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">loginTest</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    14.3%
+  </span>
+  <span class="absValue">
+    (1/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    4.4%
+  </span>
+  <span class="absValue">
+    (2/45)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package Testcases.Android.Passenger;
+&nbsp;
+&nbsp;import General.*;
+&nbsp;import PageObject.Android.Passenger.SideNavPage;
+&nbsp;import org.testng.annotations.Test;
+&nbsp;
+&nbsp;import java.util.NoSuchElementException;
+&nbsp;
+<b class="fc">&nbsp;public class loginTest extends baseTest {</b>
+&nbsp;    {
+<b class="fc">&nbsp;        skipLogin=true;</b>
+&nbsp;    }
+&nbsp;    public static void loginIntoJeenyApp() {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.loginIntoApp(envGlobals.passengerLoginValidPhoneNumber,envGlobals.passengerValidOTP);</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (java.util.NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 0, description = &quot;4.5a : Login with invalid email&quot;)
+&nbsp;    public static void loginWithInvalidEmail()
+&nbsp;    {
+&nbsp;        try {
+&nbsp;           // OnboardingPage.tapOnContinueWithPhoneInputField();
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.inputIntoPhoneEmailField(envGlobals.passengerInvalidLoginEmail);</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.tapOnContinueButton();</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.verifyErrorMessageIconAppear();</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;        }
+&nbsp;        finally {
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.clearPhoneandPassField();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 1 , description = &quot;4.5b : Login with invalid Phone Number&quot;)
+&nbsp;    public static void loginWithInvalidPhone()
+&nbsp;    {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.inputIntoPhoneEmailField(envGlobals.passengerInvalidLoginPhoneNumber);</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.tapOnContinueButton();</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.verifyErrorMessageIconAppear();</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;        }
+&nbsp;        finally {
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.clearPhoneandPassField();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 2 , description = &quot;1a : Login with valid Phone Number&quot;)
+&nbsp;    public static void loginWithValidPhone()
+&nbsp;    {
+&nbsp;        try {
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.inputIntoPhoneEmailField(envGlobals.passengerLoginValidPhoneNumber);</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.tapOnContinueButton();</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.verifyContinueButtonNavigationToOTPScreen();</b>
+<b class="nc">&nbsp;            MainCall.verifyOtpScreenPage.enterOTP(envGlobals.passengerValidOTP);</b>
+&nbsp;           // MainCall.verifyOtpScreenPage.tapOnVerifyButton();
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.verifyProfileIconDisplayed();</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        finally {</b>
+&nbsp;//            logoutTest();
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 3)
+&nbsp;    public static void logoutTest(){
+&nbsp;        try {
+<b class="nc">&nbsp;            GenericFunctions.tap(SideNavPage.profileIcon);</b>
+<b class="nc">&nbsp;            GenericFunctions.tap(SideNavPage.logoutOption);</b>
+<b class="nc">&nbsp;            webDriverWaits.sleep(2000);</b>
+<b class="nc">&nbsp;            GenericFunctions.tap(GenericFunctions.modalYesButton);</b>
+<b class="nc">&nbsp;            MainCall.onboardingPage.verifyContinueWithPhoneInputFieldShown();</b>
+<b class="nc">&nbsp;        }catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;    @Test(priority = 4 , description = &quot;1a : Login with valid Email&quot;)
+&nbsp;    public static void loginWithValidEmail()
+&nbsp;    {
+&nbsp;        try {
+&nbsp;           // OnboardingPage.tapOnContinueWithPhoneInputField();
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.inputIntoPhoneEmailField(envGlobals.passengerLoginValidEmail);</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.tapOnContinueButton();</b>
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.verifyContinueButtonNavigationToOTPScreen();</b>
+<b class="nc">&nbsp;            MainCall.verifyOtpScreenPage.enterOTP(envGlobals.passengerValidOTP);</b>
+&nbsp;           // MainCall.verifyOtpScreenPage.tapOnVerifyButton();
+<b class="nc">&nbsp;            MainCall.passengerLoginPage.verifyProfileIconDisplayed();</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;            e.getStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

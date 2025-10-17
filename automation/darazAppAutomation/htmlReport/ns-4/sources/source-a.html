@@ -1,0 +1,320 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > PassengerRidePage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: PassengerRidePage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PassengerRidePage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    7.4%
+  </span>
+  <span class="absValue">
+    (2/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (34/102)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.envGlobals;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import java.util.HashSet;
+&nbsp;import java.util.Set;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;import static utils.LogHelper.logStep;
+&nbsp;
+<b class="fc">&nbsp;public class PassengerRidePage {</b>
+<b class="fc">&nbsp;    public static String currentPickupLocationDashboard=null;</b>
+<b class="fc">&nbsp;    public static String dropOffLocation = &quot;G1 Market&quot;;</b>
+<b class="fc">&nbsp;    public static String service = &quot;Easy Go&quot;;</b>
+<b class="fc">&nbsp;    public static String payment = &quot;Cash&quot;;</b>
+<b class="fc">&nbsp;    public static By confirmPickupBtn = By.id(appPackageValue+&quot;btnDone&quot;);</b>
+<b class="fc">&nbsp;    public static By destinationInputField = By.id(appPackageValue+&quot;txtDestination&quot;);</b>
+&nbsp;    // Select Destination Screen
+<b class="fc">&nbsp;    public static By currentLocationDashboard = By.id(appPackageValue+&quot;tv_location&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By currentLocationInputFieald = By.xpath(&quot;//*[contains(@text, &#39;Near&#39;)]&quot;);</b>
+<b class="fc">&nbsp;    public static By whereToInputFieald = By.xpath(&quot;//*[@text=&#39;Where to?&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By setLocationOnMapLink = By.xpath(&quot;//*[@text=&#39;Set location on map&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By savedPlaces = By.xpath(&quot;//*[@text=&#39;Saved places&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By currentLocation = By.xpath(&quot;//*[@text=&#39;Current Location&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By enterDestinationLater = By.xpath(&quot;//*[@text=&#39;Enter destination later&#39;]&quot;);</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    public static By ecoService = By.xpath(&quot;//*[@text=&#39;Eco&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By confirmSelectionBtn = By.id(appPackageValue+&quot;btnBookRide&quot;);</b>
+&nbsp;    //Find Driver Screen
+<b class="fc">&nbsp;    public static By findDriverTitle = By.id(appPackageValue+&quot;txtFindingDriver&quot;);</b>
+<b class="fc">&nbsp;    public static By findDriverProgressBar = By.id(appPackageValue+&quot;viewProgressAnimation&quot;);</b>
+<b class="fc">&nbsp;    public static By ridePickupTitle = By.id(appPackageValue+&quot;txtPickupTitle&quot;);</b>
+<b class="fc">&nbsp;    public static By ridePickupBody = By.id(appPackageValue+&quot;txtPickupBody&quot;);</b>
+<b class="fc">&nbsp;    public static By rideDropoffTitle = By.id(appPackageValue+&quot;txtDropoffTitle&quot;);</b>
+<b class="fc">&nbsp;    public static By rideDropoffBody = By.id(appPackageValue+&quot;txtDropoffBody&quot;);</b>
+<b class="fc">&nbsp;    public static By carIcon = By.xpath(&quot;//android.widget.ImageView[@content-desc=&#39;car image&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By serviceName = By.xpath(&quot;//android.widget.ImageView[@content-desc=&#39;car image&#39;]/following-sibling::android.widget.TextView[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By paymentOptionIcon = By.xpath(&quot;//android.widget.ImageView[@content-desc=&#39;card drawable&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By paymentType = By.xpath(&quot;//android.widget.ImageView[@content-desc=&#39;card drawable&#39;]/following-sibling::android.widget.TextView[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By cancelRide = By.id(appPackageValue+&quot;txtCancelRide&quot;);</b>
+&nbsp;
+&nbsp;    // Cancel Ride Popup
+<b class="fc">&nbsp;    public static By cancelRidePopupIcon = By.id(appPackageValue+&quot;icon&quot;);</b>
+<b class="fc">&nbsp;    public static By cancelRidePopupTitle = By.id(appPackageValue+&quot;cancel_title&quot;);</b>
+<b class="fc">&nbsp;    public static By cancelRidePopupMessage = By.id(appPackageValue+&quot;cancel_msg&quot;);</b>
+<b class="fc">&nbsp;    public static By cancelRidePopupCancelButton = By.id(appPackageValue+&quot;cancel&quot;);</b>
+<b class="fc">&nbsp;    public static By cancelRidePopupWaitButton = By.id(appPackageValue+&quot;dont_cancel&quot;);</b>
+<b class="fc">&nbsp;    public static By cancelRidePopupRequestRideAgainButton = By.id(appPackageValue+&quot;requestAgain&quot;);</b>
+<b class="fc">&nbsp;    public static By cancelRideReasonsList = By.xpath(&quot;//android.widget.RadioButton&quot;);</b>
+&nbsp;
+&nbsp;
+&nbsp;    public void tapConfirmPickupButton() {
+<b class="nc">&nbsp;        GenericFunctions.tap(confirmPickupBtn);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public void verifySelectDestinationScreenElementsAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        currentPickupLocationDashboard = GenericFunctions.getText(currentLocationDashboard);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(currentLocationInputFieald));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(whereToInputFieald));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(setLocationOnMapLink));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(savedPlaces));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(currentLocation));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(enterDestinationLater));</b>
+&nbsp;    }
+&nbsp;    public void enterDestination(String destination)
+&nbsp;    {
+<b class="nc">&nbsp;        dropOffLocation = destination;</b>
+<b class="nc">&nbsp;        GenericFunctions.typeInto(whereToInputFieald,destination);</b>
+&nbsp;    }
+&nbsp;    public void tapFromLocationSearchList()
+&nbsp;    {
+<b class="nc">&nbsp;        By searchLocation = By.xpath(&quot; (//*[@text=&#39;&quot;+dropOffLocation+&quot;&#39;])[2]&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(searchLocation);</b>
+&nbsp;    }
+&nbsp;    public void tapOnConfirmSelectionBtn()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(confirmSelectionBtn);</b>
+&nbsp;    }
+&nbsp;    public void tapOnService(String serviceName)
+&nbsp;    {
+<b class="nc">&nbsp;        By service = By.xpath(&quot;//*[@text=&quot;+serviceName+&quot;]&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(service);</b>
+&nbsp;    }
+&nbsp;    public void tapOnSetLocationOnMap()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(setLocationOnMapLink);</b>
+&nbsp;    }
+&nbsp;    public void verifySetLocationFromMapScreenAppear()
+&nbsp;    {
+&nbsp;
+<b class="nc">&nbsp;    }</b>
+&nbsp;    public void getCurrentLocationFromDashboard()
+&nbsp;    {
+<b class="nc">&nbsp;        currentPickupLocationDashboard = GenericFunctions.getText(currentLocationDashboard);</b>
+&nbsp;    }
+&nbsp;    // Enter Destination Later --------------------
+&nbsp;    public void tapOnEnterDestinationLater()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(enterDestinationLater);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;    public void verifyLocationSkipConfirmationPopup()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.pageTitle2));</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getTextMessage(), envGlobals.passengerSkipLocationConfirmationPopupDescription);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitle2Text(),envGlobals.passengerSkipLocationConfrimPopupTitle);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(GenericFunctions.btnActionOne),&quot;Yes&quot;);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(GenericFunctions.btnActionTwo),&quot;No&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyNoBtnOnConfrimationPopup()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(GenericFunctions.btnActionTwo);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(currentLocationInputFieald));</b>
+&nbsp;    }
+&nbsp;    public void verifyYesBtnOnConfrimationPopup()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(GenericFunctions.btnActionOne);</b>
+&nbsp;//        Assert.assertTrue(GenericFunctions.isDisplayed());
+&nbsp;    }
+&nbsp;
+&nbsp;    // Finding Driver screen -------------------------
+&nbsp;    public void tapCancelRideOption() {
+<b class="nc">&nbsp;        GenericFunctions.tap(cancelRide);</b>
+&nbsp;    }
+&nbsp;    public void verifyPassengerNavigatesToFindDriverScreen() {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(findDriverTitle), &quot;Finding your driver&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyFindDriverScreenElements()
+&nbsp;    {
+<b class="nc">&nbsp;        Set&lt;String&gt; wordsToRemove = new HashSet&lt;&gt;();</b>
+<b class="nc">&nbsp;        wordsToRemove.add(&quot;road&quot;);</b>
+<b class="nc">&nbsp;        wordsToRemove.add(&quot;rd&quot;);</b>
+<b class="nc">&nbsp;        String actualCurrentLocation = null;</b>
+<b class="nc">&nbsp;        String actualDropOffLocation = null;</b>
+<b class="nc">&nbsp;        String dashboardPickupLocationWithRemovedSpaces=null;</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.googleMap));</b>
+<b class="nc">&nbsp;        logStep(&quot;*************Verifying driver find screen*************&quot;);</b>
+<b class="nc">&nbsp;       Assert.assertEquals(GenericFunctions.getText(findDriverTitle),&quot;Finding your driver&quot;);</b>
+<b class="nc">&nbsp;       Assert.assertTrue(GenericFunctions.isDisplayed(findDriverProgressBar));</b>
+<b class="nc">&nbsp;        logStep(&quot;*************FIND DRIVER SCREEN TITLE *************&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        actualCurrentLocation = GenericFunctions.getText(ridePickupTitle);</b>
+<b class="nc">&nbsp;        actualCurrentLocation = GenericFunctions.removeWordsAndSpaces(actualCurrentLocation.toLowerCase(),wordsToRemove);</b>
+<b class="nc">&nbsp;        dashboardPickupLocationWithRemovedSpaces = GenericFunctions.removeWordsAndSpaces(currentPickupLocationDashboard.toLowerCase(),wordsToRemove);</b>
+&nbsp;
+<b class="nc">&nbsp;       Assert.assertTrue(GenericFunctions.isSubset(actualCurrentLocation,dashboardPickupLocationWithRemovedSpaces));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(ridePickupBody));</b>
+&nbsp;
+<b class="nc">&nbsp;        actualDropOffLocation = GenericFunctions.getText(rideDropoffTitle);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isSubset(actualDropOffLocation,dropOffLocation));</b>
+&nbsp;       // Assert.assertTrue(GenericFunctions.isDisplayed(rideDropoffBody));
+&nbsp;
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(carIcon));</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(serviceName),service);</b>
+&nbsp;
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(paymentOptionIcon));</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(paymentType),payment);</b>
+&nbsp;
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(cancelRide));</b>
+&nbsp;    }
+&nbsp;    // Cancel Ride Popup
+&nbsp;
+&nbsp;    public void verifyCancelRidePopupElementsAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(cancelRidePopupIcon));</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cancelRidePopupTitle),&quot;Cancel ride&quot;);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(cancelRidePopupMessage),envGlobals.passengerCancelRidePopupMessage);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(cancelRidePopupCancelButton));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(cancelRidePopupWaitButton));</b>
+&nbsp;     //   Assert.assertTrue(GenericFunctions.isDisplayed(cancelRidePopupRequestRideAgainButton));
+&nbsp;    }
+&nbsp;    public void tapCancelRideButton()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(cancelRidePopupCancelButton);</b>
+&nbsp;    }
+&nbsp;    public void tapWaitForDriverButton()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(cancelRidePopupWaitButton);</b>
+&nbsp;    }
+&nbsp;    public void tapRequestRideAgain()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(cancelRidePopupRequestRideAgainButton);</b>
+&nbsp;    }
+&nbsp;    public void verifyRequestRideAgainBtnAppearAfter45Second()
+&nbsp;    {
+<b class="nc">&nbsp;        webDriverWaits.sleep(45000);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(cancelRidePopupRequestRideAgainButton));</b>
+&nbsp;    }
+&nbsp;    public void verifyCancelRideReasons()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.verifyRadioButtonsText(cancelRideReasonsList,envGlobals.cancelRideReasonsExpectedTexts);</b>
+&nbsp;    }
+&nbsp;    public void verifyCancelReasonsScreen()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getText(GenericFunctions.popupTitle),envGlobals.cancelRideReasons);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(GenericFunctions.submitBtn));</b>
+&nbsp;    }
+&nbsp;    public void selectCancelationReason(String reason)
+&nbsp;    {
+<b class="nc">&nbsp;        By reasonSelector = By.xpath(&quot; (//*[@text=&#39;&quot;+reason+&quot;&#39;])&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(reasonSelector);</b>
+&nbsp;    }
+&nbsp;    public void tapOnSubmitBtn()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(GenericFunctions.submitBtn);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > dbConn</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">dbconnection</a>
+</div>
+
+<h1>Coverage Summary for Class: dbConn (dbconnection)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">dbConn</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (1/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    23.1%
+  </span>
+  <span class="absValue">
+    (6/26)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package dbconnection;
+&nbsp;
+&nbsp;import java.sql.*;
+&nbsp;
+&nbsp;import static Config.configProperties.dbPassword;
+&nbsp;import static Config.configProperties.dbUrl;
+&nbsp;import static Config.configProperties.dbUserName;
+&nbsp;
+<b class="fc">&nbsp;public class dbConn {</b>
+&nbsp;
+&nbsp;    //DB Credentials
+<b class="fc">&nbsp;    String url = dbUrl;</b>
+<b class="fc">&nbsp;    String username = dbUserName;</b>
+<b class="fc">&nbsp;    String password = dbPassword;</b>
+&nbsp;
+<b class="fc">&nbsp;    Connection connection = null;</b>
+<b class="fc">&nbsp;    Statement statement = null;</b>
+&nbsp;
+&nbsp;    public void connectDb(String url, String username, String password) throws ClassNotFoundException, SQLException {
+&nbsp;
+<b class="nc">&nbsp;        Class.forName(&quot;com.mysql.jdbc.Driver&quot;); // load sql driver</b>
+<b class="nc">&nbsp;        connection = DriverManager.getConnection(url, username, password); //DB connection</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void getVerificationCode() throws SQLException {
+&nbsp;
+<b class="nc">&nbsp;        String query =</b>
+&nbsp;                &quot;select * from VJ_EXTERNAL_APP_CONFIG &quot; +
+&nbsp;                        &quot;where key = &#39;DUMMY_VERIFICATION_CODE&#39; &quot;;
+&nbsp;
+&nbsp;      try {
+&nbsp;
+<b class="nc">&nbsp;          connectDb(url, username, password);</b>
+<b class="nc">&nbsp;          statement = connection.createStatement();</b>
+<b class="nc">&nbsp;          ResultSet resultSet = statement.executeQuery(query);</b>
+&nbsp;
+<b class="nc">&nbsp;          while (resultSet.next()) {</b>
+<b class="nc">&nbsp;              String Verif_Code = resultSet.getString(&quot;VALUE&quot;);</b>
+<b class="nc">&nbsp;              System.out.println(Verif_Code);</b>
+<b class="nc">&nbsp;          }</b>
+&nbsp;
+<b class="nc">&nbsp;          resultSet.close();</b>
+&nbsp;
+<b class="nc">&nbsp;      } catch (SQLException e) {</b>
+<b class="nc">&nbsp;          System.out.println(&quot;Connection Failed!&quot;);</b>
+<b class="nc">&nbsp;          e.printStackTrace();</b>
+<b class="nc">&nbsp;      } catch (ClassNotFoundException e) {</b>
+<b class="nc">&nbsp;          System.out.println(&quot;Connection Failed!&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;          e.printStackTrace();</b>
+&nbsp;      } finally {
+<b class="nc">&nbsp;          statement.close();</b>
+<b class="nc">&nbsp;          connection.close();</b>
+<b class="nc">&nbsp;      }</b>
+&nbsp;
+&nbsp;  }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

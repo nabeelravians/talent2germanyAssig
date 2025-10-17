@@ -1,0 +1,188 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > SideNavPage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: SideNavPage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SideNavPage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    14.3%
+  </span>
+  <span class="absValue">
+    (2/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    34.1%
+  </span>
+  <span class="absValue">
+    (14/41)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;
+<b class="fc">&nbsp;public class SideNavPage {</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By profileIcon = By.id(appPackageValue+&quot;ivSideMenu&quot;);</b>
+<b class="fc">&nbsp;    public static By name = By.id(appPackageValue+&quot;txtName&quot;);</b>
+<b class="fc">&nbsp;    public static By phoneNumber = By.id(appPackageValue+&quot;txtPhone&quot;);</b>
+<b class="fc">&nbsp;    public static By editProfile = By.id(appPackageValue+&quot;txtEditProfile&quot;);</b>
+<b class="fc">&nbsp;    public static By logoutOption = By.xpath(&quot;//*[@text=&#39;Logout&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By myRides = By.xpath(&quot;//*[@text=&#39;My Rides&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By notifications = By.xpath(&quot;//*[@text=&#39;Notifications&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By wallet = By.xpath(&quot;//*[@text=&#39;Wallet&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By myCards = By.xpath(&quot;//*[@text=&#39;My Cards&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By freeCredit = By.xpath(&quot;//*[@text=&#39;Free Credit&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By about = By.xpath(&quot;//*[@text=&#39;About&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By helpCenter = By.xpath(&quot;//*[@text=&#39;Help Center (New)&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By footerText = By.id(appPackageValue+&quot;footer_item_1&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;    public void tapProfileIcon(){GenericFunctions.tap(profileIcon);}</b>
+<b class="nc">&nbsp;    public void tapLogout(){GenericFunctions.tap(logoutOption);}</b>
+&nbsp;    public void navigateFromHomeSideMenu(String moduleName)
+&nbsp;    {
+<b class="nc">&nbsp;        tapProfileIcon();</b>
+<b class="nc">&nbsp;        By locator = By.xpath(&quot;//*[@text=&#39;&quot;+moduleName+&quot;&#39;]&quot;);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(locator);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifySideNavOptionsAppear()
+&nbsp;    {
+&nbsp;        String actualText;
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(name));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(phoneNumber));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(editProfile));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(myRides));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(notifications));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(wallet));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(myCards));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(freeCredit));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(about));</b>
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(helpCenter));</b>
+<b class="nc">&nbsp;        actualText = GenericFunctions.getText(footerText);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(&quot;Drive with Jeeny&quot;,actualText);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyEditProfileScreenNavigation() throws InterruptedException {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(editProfile));</b>
+<b class="nc">&nbsp;        Thread.sleep(3000);</b>
+&nbsp;    }
+&nbsp;    public void verifyMyRidesScreenNavigation()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitleText(),&quot;Your Rides&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyNotificationsScreenNavigation()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitle2Text(),&quot;Notifications&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyWalletScreenNavigation()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitle2Text(),&quot;My Wallet&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyMyCardsScreenNavigation()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitle3Text(),&quot;My Cards&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyFreeCreditScreenNavigation()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitleText(),&quot;Free Credit&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyAboutScreenNavigation()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitleText(),&quot;About Us&quot;);</b>
+&nbsp;    }
+&nbsp;    public void verifyHelpCenterScreenNavigation() {
+<b class="nc">&nbsp;        webDriverWaits.sleep(10000);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(GenericFunctions.getPageTitleText(),&quot;Jeeny Help Center&quot;);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>

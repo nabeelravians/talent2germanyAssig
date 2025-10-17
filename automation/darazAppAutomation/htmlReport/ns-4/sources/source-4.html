@@ -1,0 +1,292 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > LoginPage</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">PageObject.Android.Passenger</a>
+</div>
+
+<h1>Coverage Summary for Class: LoginPage (PageObject.Android.Passenger)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">LoginPage</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    9.5%
+  </span>
+  <span class="absValue">
+    (2/21)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    27.4%
+  </span>
+  <span class="absValue">
+    (20/73)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package PageObject.Android.Passenger;
+&nbsp;
+&nbsp;import General.GenericFunctions;
+&nbsp;import General.envGlobals;
+&nbsp;import General.webDriverFactory;
+&nbsp;import General.webDriverWaits;
+&nbsp;import org.openqa.selenium.By;
+&nbsp;import org.openqa.selenium.NoSuchElementException;
+&nbsp;import org.openqa.selenium.WebElement;
+&nbsp;import org.testng.Assert;
+&nbsp;
+&nbsp;import static Config.configProperties.appPackageValue;
+&nbsp;import static utils.LogHelper.logStep;
+&nbsp;
+&nbsp;public class LoginPage {
+<b class="fc">&nbsp;    public LoginPage() {</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    //onBoarding Locators
+&nbsp;
+<b class="fc">&nbsp;    public static By bySkipText = By.id(appPackageValue + &quot;textSkip&quot;);</b>
+&nbsp;//    public static By loginPageTitle = By.id(appPackageValue + &quot;txtHeading&quot;);
+<b class="fc">&nbsp;    public static By onBoardingScreenTitleText = By.xpath(&quot;//android.widget.TextView[1]&quot;);</b>
+<b class="fc">&nbsp;    public static By onBoardingScreenDescriptionText = By.xpath(&quot;//android.widget.TextView[2]&quot;);</b>
+<b class="fc">&nbsp;    public static By splashScreen = By.id(appPackageValue + &quot;introPager&quot;);</b>
+<b class="fc">&nbsp;    public static By getStartedBtn = By.id(appPackageValue + &quot;btnGetStarted&quot;);</b>
+&nbsp;
+&nbsp;
+&nbsp;    //LoginPageLocators
+<b class="fc">&nbsp;    public static By byLogiInBtn = By.id(appPackageValue + &quot;btnLogin&quot;);</b>
+<b class="fc">&nbsp;    public static By byPhoneNumberInputFied = By.id(appPackageValue + &quot;edtEmailOrPhoneNumber&quot;);</b>
+<b class="fc">&nbsp;    public static By byPasswordInputField = By.id(appPackageValue + &quot;edtPassword&quot;);</b>
+<b class="fc">&nbsp;    public static By getBySignInBtn = By.id(appPackageValue + &quot;btnSignIn&quot;);</b>
+<b class="fc">&nbsp;    public static By getNoneOfTheAboveOption = By.id(&quot;com.google.android.gms:id/cancel&quot;);</b>
+<b class="fc">&nbsp;    public static By profileIcon = By.id(appPackageValue + &quot;ivSideMenu&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public static By byEditText = By.id(appPackageValue + &quot;edit_profile&quot;);</b>
+<b class="fc">&nbsp;    public static By invalidInputErrorMsg = By.id(appPackageValue + &quot;textinput_error&quot;);</b>
+&nbsp;
+&nbsp;    // New Login Flow
+<b class="fc">&nbsp;    public static By loginPageTitle = By.xpath(&quot;//*[@text=&#39;Enter your number or email&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By inputField = By.xpath(&quot;//android.widget.EditText&quot;);</b>
+<b class="fc">&nbsp;    public static By continueBtn = By.xpath(&quot;//*[@text=&#39;Continue&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By otpVerificationScreen = By.xpath(&quot;//*[@text=&#39;Verify your mobile number&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By verifyButton = By.xpath(&quot;//*[@text=&#39;Verify&#39;]&quot;);</b>
+<b class="fc">&nbsp;    public static By errorMessageIcon = By.xpath(&quot;//android.widget.ImageView[@content-desc=&#39;Info Icon&#39;]&quot;);</b>
+&nbsp;
+&nbsp;    //-------------------------General Login Flow
+&nbsp;
+&nbsp;    public void tapSkipButton() {
+&nbsp;        try {
+<b class="nc">&nbsp;            WebElement skip = webDriverFactory.getDriver().findElement(bySkipText);</b>
+<b class="nc">&nbsp;            if (skip.isDisplayed()) {</b>
+<b class="nc">&nbsp;                skip.click();</b>
+&nbsp;            }
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    //    public void CloseAdd() {
+&nbsp;//        webDriverFactory.getDriver().findElement(bySkipText).click();
+&nbsp;//
+&nbsp;//    }
+&nbsp;//    public void tapLogInBtn()
+&nbsp;//    {
+&nbsp;//        webDriverWaits.visibilityOfElementLocated(byLogiInBtn);
+&nbsp;//        webDriverFactory.getDriver().findElement(byLogiInBtn).click();
+&nbsp;//        logStep(&quot;Tap login Button&quot;);
+&nbsp;//    }
+&nbsp;    public void tapNoneOfTheAboveOption() {
+&nbsp;        try {
+<b class="nc">&nbsp;            WebElement continueWithGmailPopup = webDriverFactory.getDriver().findElement(getNoneOfTheAboveOption);</b>
+<b class="nc">&nbsp;            if (continueWithGmailPopup.isDisplayed()) {</b>
+<b class="nc">&nbsp;                continueWithGmailPopup.click();</b>
+&nbsp;            }
+<b class="nc">&nbsp;            logStep(&quot;Tap None of the Above option&quot;);</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException ignored) {</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void enterLoginDetails(String phone, String pass) {
+<b class="nc">&nbsp;        webDriverFactory.getDriver().findElement(byPhoneNumberInputFied).sendKeys(phone);</b>
+<b class="nc">&nbsp;        webDriverFactory.getDriver().findElement(byPasswordInputField).sendKeys(pass);</b>
+<b class="nc">&nbsp;        logStep(&quot;Enter Login Credentials&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void tapSignInBtn() {
+<b class="nc">&nbsp;        webDriverWaits.visibilityOfElementLocated(getBySignInBtn);</b>
+<b class="nc">&nbsp;        GenericFunctions.tap(getBySignInBtn);</b>
+&nbsp;        //  webDriverFactory.getDriver().findElement(getBySignInBtn).click();
+<b class="nc">&nbsp;        logStep(&quot;Tap Signin button&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyLoginPageTitle() {
+<b class="nc">&nbsp;        String actualTitle = GenericFunctions.getText(loginPageTitle);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualTitle, &quot;Enter your number or email&quot;);</b>
+<b class="nc">&nbsp;        logStep(&quot;Login Page Title verified&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyProfileIconDisplayed() {
+<b class="nc">&nbsp;        WebElement profileIcon1 = webDriverFactory.getDriver().findElement(profileIcon);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(profileIcon1.isDisplayed());</b>
+&nbsp;        // logStep();
+&nbsp;    }
+&nbsp;
+&nbsp;    public void clearPhoneandPassField() {
+&nbsp;//        webDriverFactory.getDriver().findElement(byPhoneNumberInputFied).clear();
+&nbsp;//        webDriverFactory.getDriver().findElement(byPasswordInputField).clear();
+<b class="nc">&nbsp;        webDriverFactory.getDriver().findElement(inputField).clear();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyInvalidEmailPassPopupAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        String actualTitle = GenericFunctions.getBottomSheetTitle();</b>
+<b class="nc">&nbsp;        logStep(&quot;title &quot;+actualTitle);</b>
+<b class="nc">&nbsp;        String actualDesc = GenericFunctions.getBottomSheetMessage();</b>
+<b class="nc">&nbsp;        String actualBtnText = GenericFunctions.getBottomSheetBtnText();</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualTitle, envGlobals.invalidEmailPassPopupTitle);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualDesc, envGlobals.invalidEmailPassPopupDescriptionText);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualBtnText, envGlobals.invalidEmailPassPoPupButtonText);</b>
+<b class="nc">&nbsp;        logStep(&quot;Invalid email pass popup verified&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifyInvalidInputErrorMsgAppear() {
+<b class="nc">&nbsp;        String actualText = GenericFunctions.getText(invalidInputErrorMsg);</b>
+<b class="nc">&nbsp;        Assert.assertEquals(actualText, &quot;Invalid email or phone number&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifySplashScreenAppear() {
+<b class="nc">&nbsp;        WebElement splashScreenPage = webDriverFactory.getDriver().findElement(splashScreen);</b>
+<b class="nc">&nbsp;        Assert.assertTrue(splashScreenPage.isDisplayed());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String verifyIfAlreadyLoggedIn() {
+<b class="nc">&nbsp;        String text = &quot;&quot;;</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            text = webDriverFactory.getDriver().findElement(byEditText).getText();</b>
+<b class="nc">&nbsp;        } catch (NoSuchElementException e) {</b>
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        return text;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifySignInBtnEnabled() {
+&nbsp;        //if(GenericFunctions.isEnabled(getBySignInBtn)==true){}
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isEnabled(getBySignInBtn));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // New Onboarding Flow
+&nbsp;    public void inputIntoPhoneEmailField(String input)
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.typeInto(inputField,input);</b>
+&nbsp;    }
+&nbsp;    public void tapOnContinueButton()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(continueBtn);</b>
+&nbsp;    }
+&nbsp;    public void addOTP(String otp)
+&nbsp;    {
+<b class="nc">&nbsp;        webDriverWaits.waitForElToBeAppeared(otpVerificationScreen);</b>
+<b class="nc">&nbsp;        GenericFunctions.typeInto(inputField,otp);</b>
+<b class="nc">&nbsp;        webDriverWaits.sleep(5000);</b>
+&nbsp;    }
+&nbsp;    public void tapOnVerifyBtn()
+&nbsp;    {
+<b class="nc">&nbsp;        GenericFunctions.tap(verifyButton);</b>
+&nbsp;    }
+&nbsp;    public void verifyErrorMessageIconAppear()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(errorMessageIcon));</b>
+&nbsp;    }
+&nbsp;    public void verifyContinueButtonNavigationToOTPScreen()
+&nbsp;    {
+<b class="nc">&nbsp;        Assert.assertTrue(GenericFunctions.isDisplayed(otpVerificationScreen));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void loginIntoApp(String input,String otp)
+&nbsp;    {
+&nbsp;        //OnboardingPage.tapOnContinueWithPhoneInputField();
+<b class="nc">&nbsp;        inputIntoPhoneEmailField(input);</b>
+<b class="nc">&nbsp;        tapOnContinueButton();</b>
+<b class="nc">&nbsp;        addOTP(otp);</b>
+<b class="nc">&nbsp;        webDriverWaits.sleep(3000);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+&nbsp;
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-29 14:18</div>
+</div>
+</body>
+</html>
